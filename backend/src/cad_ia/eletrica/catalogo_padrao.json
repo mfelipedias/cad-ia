@@ -1,0 +1,779 @@
+{
+ "versao": 1,
+ "descricao": "Catálogo padrão do CAD-IA. Regex aplicados ao nome NORMALIZADO (maiúsculas, sem acento, '_', '-', '.', '/' e espaços viram um espaço). A categoria de maior prioridade que casar vence.",
+ "tags_circuito": [
+  "CIRCUITO",
+  "CIRC",
+  "CKT",
+  "CIR",
+  "CIRCUIT",
+  "CTO",
+  "C",
+  "N",
+  "NUM",
+  "NUMERO"
+ ],
+ "tags_potencia": [
+  "POTENCIA",
+  "POT",
+  "VA",
+  "W",
+  "P",
+  "CARGA",
+  "POWER",
+  "WATTS"
+ ],
+ "tags_fase": [
+  "FASE",
+  "FASES",
+  "FASE(S)",
+  "PHASE",
+  "F"
+ ],
+ "tags_tensao": [
+  "TENSAO",
+  "V",
+  "VOLTAGEM",
+  "VOLTAGE",
+  "VOLTS"
+ ],
+ "tags_quadro": [
+  "QUADRO",
+  "QD",
+  "QDC",
+  "PAINEL",
+  "PANEL"
+ ],
+ "tags_nome_quadro": [
+  "NOME",
+  "QUADRO",
+  "ID",
+  "TAG",
+  "NAME",
+  "IDENTIFICACAO"
+ ],
+ "tags_descricao": [
+  "DESCRICAO",
+  "DESC",
+  "EQUIPAMENTO",
+  "APARELHO",
+  "USO",
+  "NOME",
+  "DESCRIPTION"
+ ],
+ "regex_camadas_ignoradas": [
+  "\\bLEGENDA",
+  "\\bLEGEND\\b",
+  "\\bCONVENC",
+  "\\bSIMBOLOGIA",
+  "\\bCARIMBO",
+  "\\bSELO\\b",
+  "\\bQUADRO( DE)? CARGAS?\\b",
+  "\\bTITLE ?BLOCK",
+  "\\bDEFPOINTS\\b"
+ ],
+ "categorias": [
+  {
+   "id": "quadro",
+   "nome": "Quadro de distribuição",
+   "grupo": "quadro",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 40,
+   "linear": false,
+   "regex_bloco": [
+    "\\bQUADRO\\b",
+    "\\bQD[A-Z0-9]{0,4}\\b",
+    "\\bQGBT\\b",
+    "\\bQG[A-Z]?\\b",
+    "\\bCENTRO DE DISTRIBUICAO\\b",
+    "\\bCD[A-Z]?\\b",
+    "\\bPAINEL\\b",
+    "\\bPANEL ?BOARD\\b",
+    "\\bDISTRIBUTION ?BOARD\\b",
+    "\\bDB\\b",
+    "\\bELECTRICAL PANEL\\b",
+    "\\bBREAKER PANEL\\b"
+   ],
+   "regex_camada": [
+    "\\bQUADROS?\\b(?! DE CARGA)",
+    "\\bQD[A-Z]?\\b",
+    "\\bPAINEL\\b",
+    "\\bPANEL\\b"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": [
+    "NOME",
+    "QUADRO",
+    "ID",
+    "TAG",
+    "ALIMENTACAO"
+   ]
+  },
+  {
+   "id": "medicao",
+   "nome": "Medição / medidor",
+   "grupo": "quadro",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 41,
+   "linear": false,
+   "regex_bloco": [
+    "\\bMEDIDOR",
+    "\\bMEDICAO\\b",
+    "\\bQM\\b",
+    "\\bCAIXA DE MEDICAO\\b",
+    "\\bMETER\\b",
+    "\\bPADRAO DE ENTRADA\\b"
+   ],
+   "regex_camada": [
+    "\\bMEDICAO\\b",
+    "\\bMEDIDOR"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": []
+  },
+  {
+   "id": "interruptor_tomada",
+   "nome": "Conjunto interruptor + tomada",
+   "grupo": "tomada",
+   "tipo_carga": "tug",
+   "potencia_va": 100,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 35,
+   "linear": false,
+   "regex_bloco": [
+    "\\bCONJUGAD",
+    "\\bINT(ERRUPTOR)? ?\\+ ?TOM(ADA)?\\b",
+    "\\bTOM(ADA)? ?\\+ ?INT(ERRUPTOR)?\\b",
+    "\\bINT ?TOM\\b"
+   ],
+   "regex_camada": [],
+   "regex_descricao": [],
+   "tags_atributo": [
+    "CIRCUITO",
+    "CIRC",
+    "CKT",
+    "POTENCIA",
+    "POT"
+   ]
+  },
+  {
+   "id": "sensor",
+   "nome": "Sensor (presença, fotocélula)",
+   "grupo": "sensor",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 33,
+   "linear": false,
+   "regex_bloco": [
+    "\\bSENSOR",
+    "\\bPRESENCA\\b",
+    "\\bFOTOCELULA",
+    "\\bFOTOELETRIC",
+    "\\bRELE FOTO",
+    "\\bMOTION",
+    "\\bOCCUPANCY",
+    "\\bPIR\\b",
+    "\\bDETECTOR DE PRESENCA"
+   ],
+   "regex_camada": [
+    "\\bSENSOR"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": []
+  },
+  {
+   "id": "campainha",
+   "nome": "Campainha / cigarra / botão",
+   "grupo": "sinal",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 33,
+   "linear": false,
+   "regex_bloco": [
+    "\\bCAMPAINHA",
+    "\\bCIGARRA",
+    "\\bDOORBELL",
+    "\\bBELL\\b",
+    "\\bBUZZER",
+    "\\bBOTAO (DE )?CAMPAINHA"
+   ],
+   "regex_camada": [
+    "\\bCAMPAINHA"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": []
+  },
+  {
+   "id": "interruptor_intermediario",
+   "nome": "Interruptor intermediário (four-way)",
+   "grupo": "interruptor",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 32,
+   "linear": false,
+   "regex_bloco": [
+    "\\bINTERMEDIARIO",
+    "\\bFOUR ?WAY",
+    "\\b4 ?WAY\\b",
+    "\\bINT ?INTER\\b",
+    "\\bS4\\b"
+   ],
+   "regex_camada": [
+    "\\bINTERRUPTOR",
+    "\\bSWITCH"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": [
+    "COMANDO",
+    "CMD"
+   ]
+  },
+  {
+   "id": "interruptor_paralelo",
+   "nome": "Interruptor paralelo (three-way)",
+   "grupo": "interruptor",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 31,
+   "linear": false,
+   "regex_bloco": [
+    "\\bPARALELO",
+    "\\bTHREE ?WAY",
+    "\\b3 ?WAY\\b",
+    "\\bINT ?PAR(ALELO)?\\b",
+    "\\bS3\\b",
+    "\\bHOTEL\\b"
+   ],
+   "regex_camada": [
+    "\\bINTERRUPTOR",
+    "\\bSWITCH"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": [
+    "COMANDO",
+    "CMD"
+   ]
+  },
+  {
+   "id": "interruptor_simples",
+   "nome": "Interruptor simples",
+   "grupo": "interruptor",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 30,
+   "linear": false,
+   "regex_bloco": [
+    "\\bINTERRUPTOR",
+    "\\bINTERR?\\b",
+    "\\bINT ?SIMPLES\\b",
+    "\\bINT ?\\d ?(S|SEC|SECAO|SECOES|TECLAS?)\\b",
+    "\\bSWITCH",
+    "\\bS1\\b",
+    "\\bPULSADOR",
+    "\\bDIMMER",
+    "\\bVARIADOR",
+    "\\bMINUTERIA"
+   ],
+   "regex_camada": [
+    "\\bINTERRUPTOR",
+    "\\bSWITCH",
+    "\\bCOMANDO"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": [
+    "COMANDO",
+    "CMD"
+   ]
+  },
+  {
+   "id": "iluminacao_emergencia",
+   "nome": "Iluminação de emergência",
+   "grupo": "iluminacao",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 28,
+   "linear": false,
+   "regex_bloco": [
+    "\\bEMERGENCIA",
+    "\\bEMERGENCY",
+    "\\bBLOCO AUTONOMO",
+    "\\bAUTONOMO\\b"
+   ],
+   "regex_camada": [
+    "\\bEMERGENCIA",
+    "\\bEMERGENCY"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": []
+  },
+  {
+   "id": "ponto_luz_arandela",
+   "nome": "Ponto de luz na parede (arandela)",
+   "grupo": "iluminacao",
+   "tipo_carga": "iluminacao",
+   "potencia_va": 100,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 26,
+   "linear": false,
+   "regex_bloco": [
+    "\\bARANDELA",
+    "\\bWALL ?(LIGHT|LAMP|SCONCE)",
+    "\\bSCONCE",
+    "\\bLUZ (DE )?PAREDE\\b",
+    "\\bPL ?PAREDE\\b"
+   ],
+   "regex_camada": [
+    "\\bARANDELA"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": [
+    "CIRCUITO",
+    "CIRC",
+    "CKT",
+    "POTENCIA",
+    "POT",
+    "COMANDO"
+   ]
+  },
+  {
+   "id": "ponto_luz_teto",
+   "nome": "Ponto de luz no teto",
+   "grupo": "iluminacao",
+   "tipo_carga": "iluminacao",
+   "potencia_va": 100,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 25,
+   "linear": false,
+   "regex_bloco": [
+    "\\bPONTO (DE )?LUZ\\b",
+    "\\bPTO? ?(DE )?LUZ\\b",
+    "\\bP ?LUZ\\b",
+    "\\bPL\\b",
+    "\\bLUMINARIA",
+    "\\bLAMPADA",
+    "\\bLAMP\\b",
+    "\\bLIGHT",
+    "\\bLUMINAIRE",
+    "\\bSPOT",
+    "\\bPLAFON",
+    "\\bPENDENTE",
+    "\\bDOWNLIGHT",
+    "\\bCALHA\\b",
+    "\\bFLUORESCENTE",
+    "\\bREFLETOR",
+    "\\bLUZ\\b",
+    "\\bLED\\b",
+    "\\bLUM\\b"
+   ],
+   "regex_camada": [
+    "\\bILUMINA",
+    "\\bLUMINARIA",
+    "\\bLUZ\\b",
+    "\\bLIGHT",
+    "\\bLIGHTING\\b",
+    "\\bLUMINOT"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": [
+    "CIRCUITO",
+    "CIRC",
+    "CKT",
+    "POTENCIA",
+    "POT",
+    "COMANDO"
+   ]
+  },
+  {
+   "id": "chuveiro",
+   "nome": "Chuveiro / aquecedor elétrico",
+   "grupo": "equipamento",
+   "tipo_carga": "tue",
+   "potencia_va": null,
+   "unidade_potencia": "W",
+   "tensao_v": 220,
+   "prioridade": 24,
+   "linear": false,
+   "regex_bloco": [
+    "\\bCHUVEIRO",
+    "\\bDUCHA\\b",
+    "\\bSHOWER",
+    "\\bTORNEIRA ELETRICA",
+    "\\bAQUECEDOR",
+    "\\bBOILER\\b",
+    "\\bWATER HEATER"
+   ],
+   "regex_camada": [
+    "\\bCHUVEIRO"
+   ],
+   "regex_descricao": [
+    "\\bCHUVEIRO",
+    "\\bDUCHA\\b",
+    "\\bTORNEIRA ELETRICA",
+    "\\bAQUECEDOR",
+    "\\bBOILER\\b"
+   ],
+   "tags_atributo": [
+    "CIRCUITO",
+    "CIRC",
+    "CKT",
+    "POTENCIA",
+    "POT"
+   ]
+  },
+  {
+   "id": "ar_condicionado",
+   "nome": "Ar-condicionado",
+   "grupo": "equipamento",
+   "tipo_carga": "tue",
+   "potencia_va": null,
+   "unidade_potencia": "W",
+   "tensao_v": null,
+   "prioridade": 23,
+   "linear": false,
+   "regex_bloco": [
+    "\\bAR ?COND",
+    "\\bSPLIT\\b",
+    "\\bHI ?WALL\\b",
+    "\\bAIR ?COND",
+    "\\bACJ\\b",
+    "\\bEVAPORADORA",
+    "\\bCONDENSADORA"
+   ],
+   "regex_camada": [
+    "\\bAR ?COND",
+    "\\bHVAC\\b",
+    "\\bCLIMATIZ"
+   ],
+   "regex_descricao": [
+    "\\bAR ?COND",
+    "\\bSPLIT\\b",
+    "\\bBTU",
+    "\\bAIR ?COND"
+   ],
+   "tags_atributo": [
+    "CIRCUITO",
+    "CIRC",
+    "CKT",
+    "POTENCIA",
+    "POT"
+   ]
+  },
+  {
+   "id": "equipamento",
+   "nome": "Equipamento (forno, cooktop, máquina, bomba, motor)",
+   "grupo": "equipamento",
+   "tipo_carga": "tue",
+   "potencia_va": null,
+   "unidade_potencia": "W",
+   "tensao_v": null,
+   "prioridade": 22,
+   "linear": false,
+   "regex_bloco": [
+    "\\bFORNO",
+    "\\bCOOKTOP",
+    "\\bMICRO ?ONDAS",
+    "\\bLAVA ?LOUCA",
+    "\\bLAVA ?ROUPA",
+    "\\bMAQ(UINA)? (DE )?LAVAR",
+    "\\bSECADORA",
+    "\\bBOMBA\\b",
+    "\\bMOTOR\\b",
+    "\\bPORTAO",
+    "\\bPUMP\\b",
+    "\\bEXAUSTOR",
+    "\\bCOIFA",
+    "\\bGELADEIRA",
+    "\\bFREEZER",
+    "\\bHIDRO(MASSAGEM)?\\b",
+    "\\bSAUNA",
+    "\\bTRITURADOR",
+    "\\bOVEN\\b"
+   ],
+   "regex_camada": [
+    "\\bEQUIPAMENTO",
+    "\\bMOTOR"
+   ],
+   "regex_descricao": [
+    "\\bFORNO",
+    "\\bCOOKTOP",
+    "\\bMICRO ?ONDAS",
+    "\\bLAVA ?LOUCA",
+    "\\bLAVA ?ROUPA",
+    "\\bMAQ(UINA)? (DE )?LAVAR",
+    "\\bSECADORA",
+    "\\bBOMBA\\b",
+    "\\bMOTOR\\b",
+    "\\bPORTAO"
+   ],
+   "tags_atributo": [
+    "CIRCUITO",
+    "CIRC",
+    "CKT",
+    "POTENCIA",
+    "POT"
+   ]
+  },
+  {
+   "id": "tomada_tue",
+   "nome": "Tomada de uso específico (TUE)",
+   "grupo": "tomada",
+   "tipo_carga": "tue",
+   "potencia_va": null,
+   "unidade_potencia": "W",
+   "tensao_v": null,
+   "prioridade": 20,
+   "linear": false,
+   "regex_bloco": [
+    "\\bTUE\\b",
+    "\\bTOMADA (DE )?USO ESPECIFICO",
+    "\\bTOM(ADA)? ?ESP(ECIAL|ECIFICA)?\\b",
+    "\\bPONTO DE FORCA\\b",
+    "\\bPTO? ?FORCA\\b",
+    "\\bDEDICATED"
+   ],
+   "regex_camada": [
+    "\\bTUE\\b",
+    "\\bUSO ESPECIFICO",
+    "\\bFORCA ESPECIAL"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": [
+    "CIRCUITO",
+    "CIRC",
+    "CKT",
+    "POTENCIA",
+    "POT",
+    "DESCRICAO",
+    "EQUIPAMENTO"
+   ]
+  },
+  {
+   "id": "telefone_dados",
+   "nome": "Telefone / dados / interfone",
+   "grupo": "telecom",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 15,
+   "linear": false,
+   "regex_bloco": [
+    "\\bTELEFON",
+    "\\bTEL\\b",
+    "\\bTF\\b",
+    "\\bRJ ?11\\b",
+    "\\bRJ ?45\\b",
+    "\\bDADOS\\b",
+    "\\bLOGICA\\b",
+    "\\bREDE\\b",
+    "\\bDATA\\b",
+    "\\bPHONE",
+    "\\bINTERFONE",
+    "\\bWI ?FI\\b",
+    "\\bTELECOM",
+    "\\bCABEAMENTO ESTRUTURADO"
+   ],
+   "regex_camada": [
+    "\\bTELEFON",
+    "\\bTELECOM",
+    "\\bDADOS\\b",
+    "\\bLOGICA\\b",
+    "\\bREDE\\b",
+    "\\bDATA\\b",
+    "\\bCOMUNICAC"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": []
+  },
+  {
+   "id": "tv_antena",
+   "nome": "TV / antena / CFTV",
+   "grupo": "telecom",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 15,
+   "linear": false,
+   "regex_bloco": [
+    "\\bTV\\b",
+    "\\bANTENA",
+    "\\bCATV\\b",
+    "\\bCOAXIAL",
+    "\\bCFTV\\b",
+    "\\bCAMERA\\b",
+    "\\bTOMADA (DE )?TV\\b"
+   ],
+   "regex_camada": [
+    "\\bTV\\b",
+    "\\bANTENA",
+    "\\bCFTV\\b"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": []
+  },
+  {
+   "id": "caixa_passagem",
+   "nome": "Caixa de passagem",
+   "grupo": "passagem",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 12,
+   "linear": false,
+   "regex_bloco": [
+    "\\bCAIXA (DE )?PASSAGEM",
+    "\\bCX ?(DE )?PASS",
+    "\\bCP\\b",
+    "\\bCAIXA \\d ?X ?\\d\\b",
+    "\\bCX ?\\d ?X ?\\d\\b",
+    "\\bCAIXA OCTOGONAL",
+    "\\bJUNCTION ?BOX",
+    "\\bPULL ?BOX",
+    "\\bJ ?BOX\\b",
+    "\\bCONDULETE"
+   ],
+   "regex_camada": [
+    "\\bCAIXAS? (DE )?PASSAGEM"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": []
+  },
+  {
+   "id": "eletroduto_vertical",
+   "nome": "Eletroduto que sobe/desce",
+   "grupo": "eletroduto",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 11,
+   "linear": false,
+   "regex_bloco": [
+    "\\bSOBE\\b",
+    "\\bDESCE\\b",
+    "\\bSUBIDA\\b",
+    "\\bDESCIDA\\b",
+    "\\bELETRODUTO (QUE )?(SOBE|DESCE)"
+   ],
+   "regex_camada": [],
+   "regex_descricao": [],
+   "tags_atributo": []
+  },
+  {
+   "id": "tomada_tug",
+   "nome": "Tomada de uso geral (TUG)",
+   "grupo": "tomada",
+   "tipo_carga": "tug",
+   "potencia_va": 100,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 10,
+   "linear": false,
+   "regex_bloco": [
+    "\\bTUG\\b",
+    "\\bTOMADAS?\\b",
+    "\\bTOM\\b",
+    "\\bTOM ?(BAIXA|MEDIA|ALTA)\\b",
+    "\\bPT ?TOM",
+    "\\b2P ?\\+ ?T\\b",
+    "\\bSOCKET",
+    "\\bOUTLET",
+    "\\bRECEPTACLE",
+    "\\bDUPLEX\\b"
+   ],
+   "regex_camada": [
+    "\\bTOMADAS?\\b",
+    "\\bTUG\\b",
+    "\\bFORCA\\b",
+    "\\bOUTLET",
+    "\\bRECEPT",
+    "\\bPOWER\\b"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": [
+    "CIRCUITO",
+    "CIRC",
+    "CKT",
+    "POTENCIA",
+    "POT"
+   ]
+  },
+  {
+   "id": "marcacao_fiacao",
+   "nome": "Marcação de condutores (fase/neutro/retorno/terra)",
+   "grupo": "fiacao",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 5,
+   "linear": false,
+   "regex_bloco": [
+    "\\bFIACAO\\b",
+    "\\bFIOS?\\b",
+    "\\bCONDUTOR(ES)?\\b",
+    "\\bFASE\\b",
+    "\\bNEUTRO\\b",
+    "\\bRETORNO\\b",
+    "\\bTERRA\\b",
+    "\\bWIRES?\\b"
+   ],
+   "regex_camada": [
+    "\\bFIACAO\\b"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": []
+  },
+  {
+   "id": "eletroduto",
+   "nome": "Eletroduto / eletrocalha (linhas)",
+   "grupo": "eletroduto",
+   "tipo_carga": null,
+   "potencia_va": null,
+   "unidade_potencia": "VA",
+   "tensao_v": null,
+   "prioridade": 0,
+   "linear": true,
+   "regex_bloco": [],
+   "regex_camada": [
+    "\\bELETRODUTO",
+    "\\bELET ?DUTO",
+    "\\bE ?DUTO",
+    "\\bDUTOS?\\b",
+    "\\bELD\\b",
+    "\\bCONDUITE",
+    "\\bTUBULACAO",
+    "\\bCONDUIT",
+    "\\bTUBO\\b",
+    "\\bELETROCALHA",
+    "\\bPERFILADO",
+    "\\bCABLE ?TRAY"
+   ],
+   "regex_descricao": [],
+   "tags_atributo": []
+  }
+ ]
+}

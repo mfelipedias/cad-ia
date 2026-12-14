@@ -1,0 +1,1464 @@
+{
+ "entidades": [
+  {
+   "handle": "B4",
+   "tipo": "LWPOLYLINE",
+   "camada": "ARQ-PAREDES",
+   "cor": 256,
+   "caixa": {
+    "x0": 250000.0,
+    "y0": 120000.0,
+    "x1": 262000.0,
+    "y1": 129000.0
+   },
+   "geometria": {
+    "pontos": [
+     [
+      250000.0,
+      120000.0
+     ],
+     [
+      262000.0,
+      120000.0
+     ],
+     [
+      262000.0,
+      129000.0
+     ],
+     [
+      250000.0,
+      129000.0
+     ]
+    ],
+    "fechada": true
+   },
+   "bloco": null
+  },
+  {
+   "handle": "B5",
+   "tipo": "LWPOLYLINE",
+   "camada": "ARQ-PAREDES",
+   "cor": 256,
+   "caixa": {
+    "x0": 250150.0,
+    "y0": 120150.0,
+    "x1": 261850.0,
+    "y1": 128850.0
+   },
+   "geometria": {
+    "pontos": [
+     [
+      250150.0,
+      120150.0
+     ],
+     [
+      261850.0,
+      120150.0
+     ],
+     [
+      261850.0,
+      128850.0
+     ],
+     [
+      250150.0,
+      128850.0
+     ]
+    ],
+    "fechada": true
+   },
+   "bloco": null
+  },
+  {
+   "handle": "B6",
+   "tipo": "LINE",
+   "camada": "ARQ-PAREDES",
+   "cor": 256,
+   "caixa": {
+    "x0": 255000.0,
+    "y0": 120150.0,
+    "x1": 255000.0,
+    "y1": 124200.0
+   },
+   "geometria": {
+    "inicio": [
+     255000.0,
+     120150.0
+    ],
+    "fim": [
+     255000.0,
+     124200.0
+    ]
+   },
+   "bloco": null
+  },
+  {
+   "handle": "B7",
+   "tipo": "LINE",
+   "camada": "ARQ-PAREDES",
+   "cor": 256,
+   "caixa": {
+    "x0": 255000.0,
+    "y0": 125200.0,
+    "x1": 255000.0,
+    "y1": 128850.0
+   },
+   "geometria": {
+    "inicio": [
+     255000.0,
+     125200.0
+    ],
+    "fim": [
+     255000.0,
+     128850.0
+    ]
+   },
+   "bloco": null
+  },
+  {
+   "handle": "B8",
+   "tipo": "LINE",
+   "camada": "ARQ-PAREDES",
+   "cor": 256,
+   "caixa": {
+    "x0": 250150.0,
+    "y0": 125000.0,
+    "x1": 253200.0,
+    "y1": 125000.0
+   },
+   "geometria": {
+    "inicio": [
+     250150.0,
+     125000.0
+    ],
+    "fim": [
+     253200.0,
+     125000.0
+    ]
+   },
+   "bloco": null
+  },
+  {
+   "handle": "B9",
+   "tipo": "LINE",
+   "camada": "ARQ-PAREDES",
+   "cor": 256,
+   "caixa": {
+    "x0": 254000.0,
+    "y0": 125000.0,
+    "x1": 255000.0,
+    "y1": 125000.0
+   },
+   "geometria": {
+    "inicio": [
+     254000.0,
+     125000.0
+    ],
+    "fim": [
+     255000.0,
+     125000.0
+    ]
+   },
+   "bloco": null
+  },
+  {
+   "handle": "BA",
+   "tipo": "LINE",
+   "camada": "ARQ-PAREDES",
+   "cor": 256,
+   "caixa": {
+    "x0": 255000.0,
+    "y0": 124500.0,
+    "x1": 258000.0,
+    "y1": 124500.0
+   },
+   "geometria": {
+    "inicio": [
+     255000.0,
+     124500.0
+    ],
+    "fim": [
+     258000.0,
+     124500.0
+    ]
+   },
+   "bloco": null
+  },
+  {
+   "handle": "BB",
+   "tipo": "LINE",
+   "camada": "ARQ-PAREDES",
+   "cor": 256,
+   "caixa": {
+    "x0": 258800.0,
+    "y0": 124500.0,
+    "x1": 261850.0,
+    "y1": 124500.0
+   },
+   "geometria": {
+    "inicio": [
+     258800.0,
+     124500.0
+    ],
+    "fim": [
+     261850.0,
+     124500.0
+    ]
+   },
+   "bloco": null
+  },
+  {
+   "handle": "BC",
+   "tipo": "ARC",
+   "camada": "ARQ-PAREDES",
+   "cor": 256,
+   "caixa": {
+    "x0": 254000.0,
+    "y0": 124200.0,
+    "x1": 255000.0,
+    "y1": 125200.0
+   },
+   "geometria": {
+    "centro": [
+     255000.0,
+     124200.0
+    ],
+    "raio": 1000.0,
+    "angulo_inicial": 90.0,
+    "angulo_final": 180.0
+   },
+   "bloco": null
+  },
+  {
+   "handle": "BD",
+   "tipo": "TEXT",
+   "camada": "ARQ-TEXTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 252113.7106496986,
+    "y0": 122327.22705961153,
+    "x1": 252886.2893503014,
+    "y1": 122610.0
+   },
+   "geometria": {
+    "ponto": [
+     252500.0,
+     122500.0
+    ],
+    "texto": "SALA",
+    "altura": 220.0,
+    "rotacao": 0,
+    "estilo": "Standard"
+   },
+   "bloco": null
+  },
+  {
+   "handle": "BE",
+   "tipo": "TEXT",
+   "camada": "ARQ-TEXTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 257798.44608171468,
+    "y0": 122027.22705961153,
+    "x1": 259201.55391828532,
+    "y1": 122310.0
+   },
+   "geometria": {
+    "ponto": [
+     258500.0,
+     122200.0
+    ],
+    "texto": "COZINHA",
+    "altura": 220.0,
+    "rotacao": 0,
+    "estilo": "Standard"
+   },
+   "bloco": null
+  },
+  {
+   "handle": "BF",
+   "tipo": "TEXT",
+   "camada": "ARQ-TEXTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 251707.8231748158,
+    "y0": 126827.22705961153,
+    "x1": 253292.1768251842,
+    "y1": 127110.0
+   },
+   "geometria": {
+    "ponto": [
+     252500.0,
+     127000.0
+    ],
+    "texto": "QUARTO 1",
+    "altura": 220.0,
+    "rotacao": 0,
+    "estilo": "Standard"
+   },
+   "bloco": null
+  },
+  {
+   "handle": "C0",
+   "tipo": "TEXT",
+   "camada": "ARQ-TEXTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 257707.8231748158,
+    "y0": 126627.22705961153,
+    "x1": 259292.1768251842,
+    "y1": 126910.0
+   },
+   "geometria": {
+    "ponto": [
+     258500.0,
+     126800.0
+    ],
+    "texto": "QUARTO 2",
+    "altura": 220.0,
+    "rotacao": 0,
+    "estilo": "Standard"
+   },
+   "bloco": null
+  },
+  {
+   "handle": "C1",
+   "tipo": "TEXT",
+   "camada": "ARQ-TEXTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 254914.8626925653,
+    "y0": 124727.22705961153,
+    "x1": 256885.1373074347,
+    "y1": 125010.0
+   },
+   "geometria": {
+    "ponto": [
+     255900.0,
+     124900.0
+    ],
+    "texto": "CIRCULAÇÃO",
+    "altura": 220.0,
+    "rotacao": 0,
+    "estilo": "Standard"
+   },
+   "bloco": null
+  },
+  {
+   "handle": "C2",
+   "tipo": "MTEXT",
+   "camada": "ELE-TEXTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 250000.0,
+    "y0": 116273.66711319491,
+    "x1": 252388.81446751507,
+    "y1": 119100.0
+   },
+   "geometria": {
+    "ponto": [
+     250000.0,
+     119100.0
+    ],
+    "texto": "PLANTA BAIXA — INSTALAÇÕES ELÉTRICAS\nESC. 1:50",
+    "texto_bruto": "PLANTA BAIXA — INSTALAÇÕES ELÉTRICAS\nESC. 1:50",
+    "altura": 250.0,
+    "largura": 0,
+    "rotacao": 0,
+    "estilo": "Standard"
+   },
+   "bloco": null
+  },
+  {
+   "handle": "C3",
+   "tipo": "INSERT",
+   "camada": "ELE-QUADROS",
+   "cor": 256,
+   "caixa": {
+    "x0": 256200.0,
+    "y0": 120480.0,
+    "x1": 256800.0,
+    "y1": 120900.0
+   },
+   "geometria": {
+    "ponto": [
+     256500.0,
+     120600.0
+    ]
+   },
+   "bloco": {
+    "nome": "QDC",
+    "atributos": {
+     "NOME": "QDC-1"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "C6",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 250130.0,
+    "y0": 121400.0,
+    "x1": 250397.11989283323,
+    "y1": 121899.69859343604
+   },
+   "geometria": {
+    "ponto": [
+     250300.0,
+     121500.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "3",
+     "POT": "100VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 90.0
+   }
+  },
+  {
+   "handle": "CA",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 250130.0,
+    "y0": 123400.0,
+    "x1": 250397.11989283323,
+    "y1": 123899.69859343604
+   },
+   "geometria": {
+    "ponto": [
+     250300.0,
+     123500.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "3",
+     "POT": "100VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 90.0
+   }
+  },
+  {
+   "handle": "CE",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 252400.0,
+    "y0": 120202.88010716678,
+    "x1": 252899.69859343604,
+    "y1": 120470.0
+   },
+   "geometria": {
+    "ponto": [
+     252500.0,
+     120300.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "3",
+     "POT": "100VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "D2",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 254602.88010716677,
+    "y0": 122100.30140656396,
+    "x1": 254870.0,
+    "y1": 122600.0
+   },
+   "geometria": {
+    "ponto": [
+     254700.0,
+     122500.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "3",
+     "POT": "100VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 270.0
+   }
+  },
+  {
+   "handle": "D6",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 256900.0,
+    "y0": 120202.88010716678,
+    "x1": 257420.83724045547,
+    "y1": 120470.0
+   },
+   "geometria": {
+    "ponto": [
+     257000.0,
+     120300.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUE",
+    "atributos": {
+     "CIRCUITO": "6",
+     "POT": "5400W"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "DA",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 259400.0,
+    "y0": 120202.88010716678,
+    "x1": 259899.69859343604,
+    "y1": 120470.0
+   },
+   "geometria": {
+    "ponto": [
+     259500.0,
+     120300.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "4",
+     "POT": "600VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "DE",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 261602.88010716677,
+    "y0": 121600.30140656396,
+    "x1": 261870.0,
+    "y1": 122100.0
+   },
+   "geometria": {
+    "ponto": [
+     261700.0,
+     122000.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "4",
+     "POT": "600VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 270.0
+   }
+  },
+  {
+   "handle": "E2",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 260100.30140656396,
+    "y0": 124030.0,
+    "x1": 260600.0,
+    "y1": 124297.11989283322
+   },
+   "geometria": {
+    "ponto": [
+     260500.0,
+     124200.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "4",
+     "POT": "600VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 180.0
+   }
+  },
+  {
+   "handle": "E6",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 250130.0,
+    "y0": 126400.0,
+    "x1": 250397.11989283323,
+    "y1": 126899.69859343604
+   },
+   "geometria": {
+    "ponto": [
+     250300.0,
+     126500.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "5",
+     "POT": "100VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 90.0
+   }
+  },
+  {
+   "handle": "EA",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 252100.30140656396,
+    "y0": 128530.0,
+    "x1": 252600.0,
+    "y1": 128797.11989283322
+   },
+   "geometria": {
+    "ponto": [
+     252500.0,
+     128700.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "5",
+     "POT": "100VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 180.0
+   }
+  },
+  {
+   "handle": "EE",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 258100.30140656396,
+    "y0": 128530.0,
+    "x1": 258600.0,
+    "y1": 128797.11989283322
+   },
+   "geometria": {
+    "ponto": [
+     258500.0,
+     128700.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUG",
+    "atributos": {
+     "CIRCUITO": "5",
+     "POT": "100VA"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 180.0
+   }
+  },
+  {
+   "handle": "F2",
+   "tipo": "INSERT",
+   "camada": "ELE-TOMADAS",
+   "cor": 256,
+   "caixa": {
+    "x0": 261602.88010716677,
+    "y0": 126379.16275954455,
+    "x1": 261870.0,
+    "y1": 126900.0
+   },
+   "geometria": {
+    "ponto": [
+     261700.0,
+     126800.0
+    ]
+   },
+   "bloco": {
+    "nome": "TOMADA_TUE",
+    "atributos": {
+     "CIRCUITO": "7",
+     "POT": "1500W"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 270.0
+   }
+  },
+  {
+   "handle": "F6",
+   "tipo": "INSERT",
+   "camada": "ELE-ILUMINACAO",
+   "cor": 256,
+   "caixa": {
+    "x0": 252350.0,
+    "y0": 123250.0,
+    "x1": 252758.54655056933,
+    "y1": 123550.0
+   },
+   "geometria": {
+    "ponto": [
+     252500.0,
+     123400.0
+    ]
+   },
+   "bloco": {
+    "nome": "LUMINARIA",
+    "atributos": {
+     "CIRCUITO": "1",
+     "COMANDO": "a"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "FA",
+   "tipo": "INSERT",
+   "camada": "ELE-ILUMINACAO",
+   "cor": 256,
+   "caixa": {
+    "x0": 258350.0,
+    "y0": 122950.0,
+    "x1": 258758.54655056933,
+    "y1": 123250.0
+   },
+   "geometria": {
+    "ponto": [
+     258500.0,
+     123100.0
+    ]
+   },
+   "bloco": {
+    "nome": "LUMINARIA",
+    "atributos": {
+     "CIRCUITO": "1",
+     "COMANDO": "b"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "FE",
+   "tipo": "INSERT",
+   "camada": "ELE-ILUMINACAO",
+   "cor": 256,
+   "caixa": {
+    "x0": 252350.0,
+    "y0": 125950.0,
+    "x1": 252758.54655056933,
+    "y1": 126250.0
+   },
+   "geometria": {
+    "ponto": [
+     252500.0,
+     126100.0
+    ]
+   },
+   "bloco": {
+    "nome": "LUMINARIA",
+    "atributos": {
+     "CIRCUITO": "2",
+     "COMANDO": "c"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "102",
+   "tipo": "INSERT",
+   "camada": "ELE-ILUMINACAO",
+   "cor": 256,
+   "caixa": {
+    "x0": 258350.0,
+    "y0": 125750.0,
+    "x1": 258758.54655056933,
+    "y1": 126050.0
+   },
+   "geometria": {
+    "ponto": [
+     258500.0,
+     125900.0
+    ]
+   },
+   "bloco": {
+    "nome": "LUMINARIA",
+    "atributos": {
+     "CIRCUITO": "2",
+     "COMANDO": "d"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "106",
+   "tipo": "INSERT",
+   "camada": "ELE-ILUMINACAO",
+   "cor": 256,
+   "caixa": {
+    "x0": 256350.0,
+    "y0": 124150.0,
+    "x1": 256758.54655056933,
+    "y1": 124450.0
+   },
+   "geometria": {
+    "ponto": [
+     256500.0,
+     124300.0
+    ]
+   },
+   "bloco": {
+    "nome": "LUMINARIA",
+    "atributos": {
+     "CIRCUITO": "1",
+     "COMANDO": "e"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "10A",
+   "tipo": "INSERT",
+   "camada": "ELE-INTERRUPTORES",
+   "cor": 256,
+   "caixa": {
+    "x0": 254640.0,
+    "y0": 123880.02679169457,
+    "x1": 254848.84125920964,
+    "y1": 124140.0
+   },
+   "geometria": {
+    "ponto": [
+     254700.0,
+     124000.0
+    ]
+   },
+   "bloco": {
+    "nome": "INTERRUPTOR_S",
+    "atributos": {
+     "COMANDO": "a"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "10D",
+   "tipo": "INSERT",
+   "camada": "ELE-INTERRUPTORES",
+   "cor": 256,
+   "caixa": {
+    "x0": 255240.0,
+    "y0": 123780.02679169457,
+    "x1": 255450.9511051574,
+    "y1": 124040.0
+   },
+   "geometria": {
+    "ponto": [
+     255300.0,
+     123900.0
+    ]
+   },
+   "bloco": {
+    "nome": "INTERRUPTOR_S",
+    "atributos": {
+     "COMANDO": "b"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "110",
+   "tipo": "INSERT",
+   "camada": "ELE-INTERRUPTORES",
+   "cor": 256,
+   "caixa": {
+    "x0": 253440.0,
+    "y0": 125180.02679169457,
+    "x1": 253642.7930341594,
+    "y1": 125440.0
+   },
+   "geometria": {
+    "ponto": [
+     253500.0,
+     125300.0
+    ]
+   },
+   "bloco": {
+    "nome": "INTERRUPTOR_S",
+    "atributos": {
+     "COMANDO": "c"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "113",
+   "tipo": "INSERT",
+   "camada": "ELE-INTERRUPTORES",
+   "cor": 256,
+   "caixa": {
+    "x0": 257940.0,
+    "y0": 124680.02679169457,
+    "x1": 258150.9511051574,
+    "y1": 124940.0
+   },
+   "geometria": {
+    "ponto": [
+     258000.0,
+     124800.0
+    ]
+   },
+   "bloco": {
+    "nome": "INTERRUPTOR_S",
+    "atributos": {
+     "COMANDO": "d"
+    },
+    "escala": [
+     1,
+     1,
+     1
+    ],
+    "rotacao": 0.0
+   }
+  },
+  {
+   "handle": "116",
+   "tipo": "LWPOLYLINE",
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 256500.0,
+    "y0": 120720.0,
+    "x1": 256500.0,
+    "y1": 124300.0
+   },
+   "geometria": {
+    "pontos": [
+     [
+      256500.0,
+      120720.0
+     ],
+     [
+      256500.0,
+      124300.0
+     ]
+    ],
+    "fechada": false
+   },
+   "bloco": null
+  },
+  {
+   "handle": "117",
+   "tipo": "LWPOLYLINE",
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 252500.0,
+    "y0": 123400.0,
+    "x1": 256500.0,
+    "y1": 124300.0
+   },
+   "geometria": {
+    "pontos": [
+     [
+      256500.0,
+      124300.0
+     ],
+     [
+      252500.0,
+      123400.0
+     ]
+    ],
+    "fechada": false
+   },
+   "bloco": null
+  },
+  {
+   "handle": "118",
+   "tipo": "LWPOLYLINE",
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 256500.0,
+    "y0": 123100.0,
+    "x1": 258500.0,
+    "y1": 124300.0
+   },
+   "geometria": {
+    "pontos": [
+     [
+      256500.0,
+      124300.0
+     ],
+     [
+      258500.0,
+      123100.0
+     ]
+    ],
+    "fechada": false
+   },
+   "bloco": null
+  },
+  {
+   "handle": "119",
+   "tipo": "LWPOLYLINE",
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 256500.0,
+    "y0": 124300.0,
+    "x1": 258500.0,
+    "y1": 125900.0
+   },
+   "geometria": {
+    "pontos": [
+     [
+      256500.0,
+      124300.0
+     ],
+     [
+      256500.0,
+      125900.0
+     ],
+     [
+      258500.0,
+      125900.0
+     ]
+    ],
+    "fechada": false
+   },
+   "bloco": null
+  },
+  {
+   "handle": "11A",
+   "tipo": "LWPOLYLINE",
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 252500.0,
+    "y0": 125900.0,
+    "x1": 256500.0,
+    "y1": 126100.0
+   },
+   "geometria": {
+    "pontos": [
+     [
+      256500.0,
+      125900.0
+     ],
+     [
+      252500.0,
+      126100.0
+     ]
+    ],
+    "fechada": false
+   },
+   "bloco": null
+  },
+  {
+   "handle": "11B",
+   "tipo": "LWPOLYLINE",
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 256500.0,
+    "y0": 120470.0,
+    "x1": 257000.0,
+    "y1": 120720.0
+   },
+   "geometria": {
+    "pontos": [
+     [
+      256500.0,
+      120720.0
+     ],
+     [
+      257000.0,
+      120470.0
+     ]
+    ],
+    "fechada": false
+   },
+   "bloco": null
+  },
+  {
+   "handle": "11C",
+   "tipo": "LWPOLYLINE",
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 250300.0,
+    "y0": 120470.0,
+    "x1": 256500.0,
+    "y1": 123500.0
+   },
+   "geometria": {
+    "pontos": [
+     [
+      256500.0,
+      120720.0
+     ],
+     [
+      252500.0,
+      120470.0
+     ],
+     [
+      250300.0,
+      121500.0
+     ],
+     [
+      250300.0,
+      123500.0
+     ]
+    ],
+    "fechada": false
+   },
+   "bloco": null
+  },
+  {
+   "handle": "11D",
+   "tipo": "TEXT",
+   "camada": "ELE-TEXTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 256600.0,
+    "y0": 122474.32016075017,
+    "x1": 257270.99129269927,
+    "y1": 122590.0
+   },
+   "geometria": {
+    "ponto": [
+     256600.0,
+     122500.0
+    ],
+    "texto": "3#2,5(2,5)",
+    "altura": 90.0,
+    "rotacao": 0,
+    "estilo": "Standard"
+   },
+   "bloco": null
+  },
+  {
+   "handle": "11E",
+   "tipo": "TEXT",
+   "camada": "ELE-TEXTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 254300.0,
+    "y0": 123874.32016075017,
+    "x1": 254678.3255190891,
+    "y1": 123990.0
+   },
+   "geometria": {
+    "ponto": [
+     254300.0,
+     123900.0
+    ],
+    "texto": "1#1,5",
+    "altura": 90.0,
+    "rotacao": 0,
+    "estilo": "Standard"
+   },
+   "bloco": null
+  },
+  {
+   "handle": "11F",
+   "tipo": "TEXT",
+   "camada": "ELE-TEXTOS",
+   "cor": 256,
+   "caixa": {
+    "x0": 257400.0,
+    "y0": 123674.32016075017,
+    "x1": 257778.3255190891,
+    "y1": 123790.0
+   },
+   "geometria": {
+    "ponto": [
+     257400.0,
+     123700.0
+    ],
+    "texto": "1#1,5",
+    "altura": 90.0,
+    "rotacao": 0,
+    "estilo": "Standard"
+   },
+   "bloco": null
+  }
+ ],
+ "blocos": [
+  {
+   "nome": "_ARCHTICK",
+   "atributos": [],
+   "quantidade": 0,
+   "caixa": null
+  },
+  {
+   "nome": "_CLOSEDFILLED",
+   "atributos": [],
+   "quantidade": 0,
+   "caixa": null
+  },
+  {
+   "nome": "_CLOSEDBLANK",
+   "atributos": [],
+   "quantidade": 0,
+   "caixa": null
+  },
+  {
+   "nome": "TOMADA_TUG",
+   "atributos": [
+    "CIRCUITO",
+    "POT"
+   ],
+   "quantidade": 10,
+   "caixa": null
+  },
+  {
+   "nome": "TOMADA_TUE",
+   "atributos": [
+    "CIRCUITO",
+    "POT"
+   ],
+   "quantidade": 2,
+   "caixa": null
+  },
+  {
+   "nome": "LUMINARIA",
+   "atributos": [
+    "CIRCUITO",
+    "COMANDO"
+   ],
+   "quantidade": 5,
+   "caixa": null
+  },
+  {
+   "nome": "INTERRUPTOR_S",
+   "atributos": [
+    "COMANDO"
+   ],
+   "quantidade": 4,
+   "caixa": null
+  },
+  {
+   "nome": "QDC",
+   "atributos": [
+    "NOME"
+   ],
+   "quantidade": 1,
+   "caixa": null
+  }
+ ],
+ "camadas": [
+  {
+   "nome": "0",
+   "cor": 7,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 0
+  },
+  {
+   "nome": "Defpoints",
+   "cor": 7,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 0
+  },
+  {
+   "nome": "ARQ-PAREDES",
+   "cor": 8,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 9
+  },
+  {
+   "nome": "ARQ-TEXTOS",
+   "cor": 9,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 5
+  },
+  {
+   "nome": "ELE-TOMADAS",
+   "cor": 1,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 12
+  },
+  {
+   "nome": "ELE-ILUMINACAO",
+   "cor": 2,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 5
+  },
+  {
+   "nome": "ELE-INTERRUPTORES",
+   "cor": 6,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 4
+  },
+  {
+   "nome": "ELE-ELETRODUTOS",
+   "cor": 4,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 7
+  },
+  {
+   "nome": "ELE-QUADROS",
+   "cor": 5,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 1
+  },
+  {
+   "nome": "ELE-TEXTOS",
+   "cor": 3,
+   "ligada": true,
+   "congelada": false,
+   "travada": false,
+   "quantidade": 4
+  }
+ ],
+ "unidades": "mm",
+ "extensao": {
+  "x0": 250000.0,
+  "y0": 116273.66711319491,
+  "x1": 262000.0,
+  "y1": 129000.0
+ }
+}

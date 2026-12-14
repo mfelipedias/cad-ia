@@ -1,0 +1,41 @@
+[project]
+name = "cad-ia"
+version = "0.1.0"
+description = "Edição de plantas elétricas DWG/DXF assistida por IA"
+readme = "README.md"
+authors = [
+    { name = "Marcos Felipe" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk>=0.2.193",
+    "ezdxf>=1.4.5",
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "matplotlib>=3.11.2",
+    "mcp>=2.3.0",
+    "openai>=3.68.0",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "python-multipart>=0.0.34",
+    "shapely>=2.2.0",
+    "sse-starlette>=3.8.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[project.scripts]
+cad-ia = "cad_ia.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

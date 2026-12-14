@@ -1,0 +1,2933 @@
+{
+ "versao": 1,
+ "aviso": "Simbologia na convenção usual de mercado, derivada da prática de projetos elétricos prediais brasileiros; não é certificação de conformidade com norma. Confira com o padrão exigido pelo cliente ou pela concessionária.",
+ "origem": "Desenhada do zero para este programa com linhas, arcos, círculos e sólidos; sem cópia de normas (ABNT/IEC) nem de bibliotecas de terceiros.",
+ "unidade_simbolo": "1 = tamanho nominal do símbolo (tamanho_mm de papel); origem no centro",
+ "regra_escala": "tamanho no desenho = tamanho_mm x fator (unidades do desenho por mm de papel)",
+ "tipos_linha": {
+  "Continuous": {
+   "descricao": "Contínua",
+   "padrao_mm": []
+  },
+  "CADIA_TRACEJADA": {
+   "descricao": "Tracejada",
+   "padrao_mm": [
+    3.0,
+    -1.5
+   ]
+  },
+  "CADIA_TRACO_PONTO": {
+   "descricao": "Traço e ponto",
+   "padrao_mm": [
+    4.0,
+    -1.0,
+    0.0,
+    -1.0
+   ]
+  }
+ },
+ "itens": [
+  {
+   "id": "tomada_baixa",
+   "classe": "simbolo",
+   "tipo": "tomada_tug",
+   "nome": "Tomada baixa (TUG)",
+   "descricao": "Tomada de uso geral a baixa altura (cerca de 0,30 m do piso): quartos, salas, circulação.",
+   "bloco": "CADIA_TOMADA_BAIXA",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-TOMADAS",
+   "cor": 3,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       -0.4,
+       -0.3
+      ],
+      [
+       0.4,
+       -0.3
+      ],
+      [
+       0.0,
+       0.393
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0,
+       -0.3
+      ],
+      [
+       0,
+       -0.5
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.65,
+      0.0
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "POTENCIA",
+     "padrao": "100VA",
+     "formato": "numero_unidade",
+     "unidade": "VA",
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.35
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Potência (ex.: 100VA)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "0,30m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      -0.5
+     ],
+     "direcao": 270,
+     "descricao": "ponto onde o eletroduto encosta"
+    }
+   ],
+   "caixa": [
+    -0.4,
+    -0.5,
+    0.4,
+    0.393
+   ]
+  },
+  {
+   "id": "tomada_media",
+   "classe": "simbolo",
+   "tipo": "tomada_tug",
+   "nome": "Tomada média (TUG)",
+   "descricao": "Tomada de uso geral a altura média (cerca de 1,10 m): bancadas, cozinha, lavanderia.",
+   "bloco": "CADIA_TOMADA_MEDIA",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-TOMADAS",
+   "cor": 3,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       -0.4,
+       -0.35
+      ],
+      [
+       0.4,
+       -0.35
+      ],
+      [
+       0.0,
+       0.343
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0.2,
+       -0.0035
+      ],
+      [
+       0.5,
+       -0.0035
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.65,
+      0.0
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "POTENCIA",
+     "padrao": "100VA",
+     "formato": "numero_unidade",
+     "unidade": "VA",
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.35
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Potência (ex.: 100VA)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "1,10m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.5,
+      -0.0035
+     ],
+     "direcao": 0,
+     "descricao": "ponto onde o eletroduto encosta"
+    }
+   ],
+   "caixa": [
+    -0.4,
+    -0.35,
+    0.5,
+    0.343
+   ]
+  },
+  {
+   "id": "tomada_alta",
+   "classe": "simbolo",
+   "tipo": "tomada_tug",
+   "nome": "Tomada alta (TUG)",
+   "descricao": "Tomada de uso geral alta (cerca de 2,00 m): ar-condicionado, TV no suporte, exaustor.",
+   "bloco": "CADIA_TOMADA_ALTA",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-TOMADAS",
+   "cor": 3,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       -0.4,
+       -0.5
+      ],
+      [
+       0.4,
+       -0.5
+      ],
+      [
+       0.0,
+       0.193
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0,
+       0.193
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.65,
+      0.0
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "POTENCIA",
+     "padrao": "100VA",
+     "formato": "numero_unidade",
+     "unidade": "VA",
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.35
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Potência (ex.: 100VA)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "2,00m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      0.5
+     ],
+     "direcao": 90,
+     "descricao": "ponto onde o eletroduto encosta"
+    }
+   ],
+   "caixa": [
+    -0.4,
+    -0.5,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "id": "tomada_tue",
+   "classe": "simbolo",
+   "tipo": "tomada_tue",
+   "nome": "Tomada de uso específico (TUE)",
+   "descricao": "Tomada dedicada a um equipamento (chuveiro, forno, ar-condicionado): triângulo cheio.",
+   "bloco": "CADIA_TOMADA_TUE",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-TOMADAS",
+   "cor": 3,
+   "primitivas": [
+    {
+     "t": "solido",
+     "p": [
+      [
+       -0.4,
+       -0.3
+      ],
+      [
+       0.4,
+       -0.3
+      ],
+      [
+       0.0,
+       0.393
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0,
+       -0.3
+      ],
+      [
+       0,
+       -0.5
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.65,
+      0.0
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "POTENCIA",
+     "padrao": "600W",
+     "formato": "numero_unidade",
+     "unidade": "W",
+     "constante": false,
+     "pos": [
+      0.65,
+      -0.35
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Potência (ex.: 100VA)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "conforme equipamento",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      -0.5
+     ],
+     "direcao": 270,
+     "descricao": "ponto onde o eletroduto encosta"
+    }
+   ],
+   "caixa": [
+    -0.4,
+    -0.5,
+    0.4,
+    0.393
+   ]
+  },
+  {
+   "id": "interruptor_simples",
+   "classe": "simbolo",
+   "tipo": "interruptor_simples",
+   "nome": "Interruptor simples",
+   "descricao": "Interruptor de uma seção (um ponto de luz ou grupo comandado por uma tecla).",
+   "bloco": "CADIA_INTERRUPTOR_SIMPLES",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-INTERRUPTORES",
+   "cor": 4,
+   "primitivas": [
+    {
+     "t": "disco",
+     "c": [
+      -0.1,
+      -0.15
+     ],
+     "r": 0.14
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.001,
+       -0.051
+      ],
+      [
+       0.2889,
+       0.2389
+      ]
+     ]
+    },
+    {
+     "t": "texto",
+     "s": "S",
+     "p": [
+      -0.32,
+      0.3
+     ],
+     "h": 0.3
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "COMANDO",
+     "padrao": "a",
+     "formato": "letra",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      0.3
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Letra do comando (a, b, c...)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      -0.05
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "1,10m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      -0.1,
+      -0.15
+     ],
+     "direcao": 270,
+     "descricao": "ponto onde o eletroduto encosta"
+    }
+   ],
+   "caixa": [
+    -0.41,
+    -0.29,
+    0.2889,
+    0.45
+   ]
+  },
+  {
+   "id": "interruptor_duplo",
+   "classe": "simbolo",
+   "tipo": "interruptor_simples",
+   "nome": "Interruptor duplo",
+   "descricao": "Interruptor de duas seções (duas teclas, dois comandos independentes).",
+   "bloco": "CADIA_INTERRUPTOR_DUPLO",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-INTERRUPTORES",
+   "cor": 4,
+   "primitivas": [
+    {
+     "t": "disco",
+     "c": [
+      -0.1,
+      -0.15
+     ],
+     "r": 0.14
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0.0269,
+       -0.0908
+      ],
+      [
+       0.3985,
+       0.0824
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.0408,
+       -0.0231
+      ],
+      [
+       0.1324,
+       0.3485
+      ]
+     ]
+    },
+    {
+     "t": "texto",
+     "s": "S",
+     "p": [
+      -0.32,
+      0.3
+     ],
+     "h": 0.3
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "COMANDO",
+     "padrao": "a",
+     "formato": "letra",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      0.3
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Letra do comando (a, b, c...)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      -0.05
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "1,10m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      -0.1,
+      -0.15
+     ],
+     "direcao": 270,
+     "descricao": "ponto onde o eletroduto encosta"
+    }
+   ],
+   "caixa": [
+    -0.41,
+    -0.29,
+    0.3985,
+    0.45
+   ]
+  },
+  {
+   "id": "interruptor_triplo",
+   "classe": "simbolo",
+   "tipo": "interruptor_simples",
+   "nome": "Interruptor triplo",
+   "descricao": "Interruptor de três seções (três teclas, três comandos independentes).",
+   "bloco": "CADIA_INTERRUPTOR_TRIPLO",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-INTERRUPTORES",
+   "cor": 4,
+   "primitivas": [
+    {
+     "t": "disco",
+     "c": [
+      -0.1,
+      -0.15
+     ],
+     "r": 0.14
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0.0352,
+       -0.1138
+      ],
+      [
+       0.4313,
+       -0.0076
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.01,
+       -0.0428
+      ],
+      [
+       0.2535,
+       0.2713
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.0878,
+       -0.0105
+      ],
+      [
+       -0.0521,
+       0.3979
+      ]
+     ]
+    },
+    {
+     "t": "texto",
+     "s": "S",
+     "p": [
+      -0.32,
+      0.3
+     ],
+     "h": 0.3
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "COMANDO",
+     "padrao": "a",
+     "formato": "letra",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      0.3
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Letra do comando (a, b, c...)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      -0.05
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "1,10m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      -0.1,
+      -0.15
+     ],
+     "direcao": 270,
+     "descricao": "ponto onde o eletroduto encosta"
+    }
+   ],
+   "caixa": [
+    -0.41,
+    -0.29,
+    0.4313,
+    0.45
+   ]
+  },
+  {
+   "id": "interruptor_paralelo",
+   "classe": "simbolo",
+   "tipo": "interruptor_paralelo",
+   "nome": "Interruptor paralelo (three-way)",
+   "descricao": "Interruptor paralelo: comanda o mesmo ponto de luz de dois lugares (um em cada ponta da escada ou corredor).",
+   "bloco": "CADIA_INTERRUPTOR_PARALELO",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-INTERRUPTORES",
+   "cor": 4,
+   "primitivas": [
+    {
+     "t": "disco",
+     "c": [
+      -0.1,
+      -0.15
+     ],
+     "r": 0.14
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.001,
+       -0.051
+      ],
+      [
+       0.2889,
+       0.2389
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0.4091,
+       0.1187
+      ],
+      [
+       0.1687,
+       0.3591
+      ]
+     ]
+    },
+    {
+     "t": "texto",
+     "s": "S3",
+     "p": [
+      -0.32,
+      0.3
+     ],
+     "h": 0.3
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "COMANDO",
+     "padrao": "a",
+     "formato": "letra",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      0.3
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Letra do comando (a, b, c...)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      -0.05
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "1,10m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      -0.1,
+      -0.15
+     ],
+     "direcao": 270,
+     "descricao": "ponto onde o eletroduto encosta"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.29,
+    0.4091,
+    0.45
+   ]
+  },
+  {
+   "id": "interruptor_intermediario",
+   "classe": "simbolo",
+   "tipo": "interruptor_intermediario",
+   "nome": "Interruptor intermediário (four-way)",
+   "descricao": "Interruptor intermediário: fica entre dois paralelos para comandar o mesmo ponto de luz de três ou mais lugares.",
+   "bloco": "CADIA_INTERRUPTOR_INTERMEDIARIO",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-INTERRUPTORES",
+   "cor": 4,
+   "primitivas": [
+    {
+     "t": "disco",
+     "c": [
+      -0.1,
+      -0.15
+     ],
+     "r": 0.14
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.001,
+       -0.051
+      ],
+      [
+       0.2889,
+       0.2389
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0.4091,
+       0.1187
+      ],
+      [
+       0.1687,
+       0.3591
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0.3172,
+       0.0268
+      ],
+      [
+       0.0768,
+       0.2672
+      ]
+     ]
+    },
+    {
+     "t": "texto",
+     "s": "S4",
+     "p": [
+      -0.32,
+      0.3
+     ],
+     "h": 0.3
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "COMANDO",
+     "padrao": "a",
+     "formato": "letra",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      0.3
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Letra do comando (a, b, c...)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      -0.05
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "1,10m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      -0.1,
+      -0.15
+     ],
+     "direcao": 270,
+     "descricao": "ponto onde o eletroduto encosta"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.29,
+    0.4091,
+    0.45
+   ]
+  },
+  {
+   "id": "luz_teto",
+   "classe": "simbolo",
+   "tipo": "ponto_luz_teto",
+   "nome": "Ponto de luz no teto",
+   "descricao": "Ponto de luz embutido ou aparente no teto/laje (círculo com cruz).",
+   "bloco": "CADIA_LUZ_TETO",
+   "tamanho_mm": 6.0,
+   "camada": "ELE-ILUMINACAO",
+   "cor": 30,
+   "primitivas": [
+    {
+     "t": "circulo",
+     "c": [
+      0,
+      0
+     ],
+     "r": 0.45
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.318,
+       -0.318
+      ],
+      [
+       0.318,
+       0.318
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.318,
+       0.318
+      ],
+      [
+       0.318,
+       -0.318
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.65,
+      -0.1
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "POTENCIA",
+     "padrao": "100VA",
+     "formato": "numero_unidade",
+     "unidade": "VA",
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.35
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Potência (ex.: 100VA)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "COMANDO",
+     "padrao": "a",
+     "formato": "letra",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.65,
+      0.3
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Letra do comando (a, b, c...)",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "centro do ponto de luz"
+    }
+   ],
+   "caixa": [
+    -0.45,
+    -0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "luz_parede",
+   "classe": "simbolo",
+   "tipo": "ponto_luz_arandela",
+   "nome": "Ponto de luz na parede (arandela)",
+   "descricao": "Arandela ou ponto de luz fixado na parede (círculo com travessão e a linha da parede).",
+   "bloco": "CADIA_LUZ_PAREDE",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-ILUMINACAO",
+   "cor": 30,
+   "primitivas": [
+    {
+     "t": "circulo",
+     "c": [
+      0,
+      0.1
+     ],
+     "r": 0.3
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.3,
+       0.1
+      ],
+      [
+       0.3,
+       0.1
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       0,
+       -0.2
+      ],
+      [
+       0,
+       -0.4
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.45,
+       -0.4
+      ],
+      [
+       0.45,
+       -0.4
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.65,
+      0.1
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "POTENCIA",
+     "padrao": "60VA",
+     "formato": "numero_unidade",
+     "unidade": "VA",
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.35
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Potência (ex.: 100VA)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "COMANDO",
+     "padrao": "a",
+     "formato": "letra",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.65,
+      0.5
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Letra do comando (a, b, c...)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "2,20m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      -0.4
+     ],
+     "direcao": 270,
+     "descricao": "junto à parede"
+    }
+   ],
+   "caixa": [
+    -0.45,
+    -0.4,
+    0.45,
+    0.4
+   ]
+  },
+  {
+   "id": "luminaria_fluorescente",
+   "classe": "simbolo",
+   "tipo": "ponto_luz_teto",
+   "nome": "Luminária fluorescente linear",
+   "descricao": "Luminária linear com lâmpada(s) tubular(es) fluorescente(s): retângulo com o eixo da lâmpada.",
+   "bloco": "CADIA_LUMINARIA_FLUORESCENTE",
+   "tamanho_mm": 10.0,
+   "camada": "ELE-ILUMINACAO",
+   "cor": 30,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       -0.5,
+       -0.12
+      ],
+      [
+       0.5,
+       -0.12
+      ],
+      [
+       0.5,
+       0.12
+      ],
+      [
+       -0.5,
+       0.12
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.42,
+       0
+      ],
+      [
+       0.42,
+       0
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.0,
+      -0.4
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "POTENCIA",
+     "padrao": "40VA",
+     "formato": "numero_unidade",
+     "unidade": "VA",
+     "constante": true,
+     "pos": [
+      0.0,
+      -0.75
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Potência (ex.: 100VA)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "COMANDO",
+     "padrao": "a",
+     "formato": "letra",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.0,
+      0.4
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Letra do comando (a, b, c...)",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "centro",
+     "p": [
+      0.0,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "centro da luminária"
+    },
+    {
+     "id": "ponta_esq",
+     "p": [
+      -0.5,
+      0.0
+     ],
+     "direcao": 180,
+     "descricao": "ponta esquerda"
+    },
+    {
+     "id": "ponta_dir",
+     "p": [
+      0.5,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "ponta direita"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.12,
+    0.5,
+    0.12
+   ]
+  },
+  {
+   "id": "luminaria_led",
+   "classe": "simbolo",
+   "tipo": "ponto_luz_teto",
+   "nome": "Luminária LED linear",
+   "descricao": "Luminária linear de LED (retângulo com a sigla LED).",
+   "bloco": "CADIA_LUMINARIA_LED",
+   "tamanho_mm": 10.0,
+   "camada": "ELE-ILUMINACAO",
+   "cor": 30,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       -0.5,
+       -0.17
+      ],
+      [
+       0.5,
+       -0.17
+      ],
+      [
+       0.5,
+       0.17
+      ],
+      [
+       -0.5,
+       0.17
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "texto",
+     "s": "LED",
+     "p": [
+      0,
+      0
+     ],
+     "h": 0.2
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.0,
+      -0.45
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "POTENCIA",
+     "padrao": "30VA",
+     "formato": "numero_unidade",
+     "unidade": "VA",
+     "constante": true,
+     "pos": [
+      0.0,
+      -0.8
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Potência (ex.: 100VA)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "COMANDO",
+     "padrao": "a",
+     "formato": "letra",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.0,
+      0.45
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Letra do comando (a, b, c...)",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "centro",
+     "p": [
+      0.0,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "centro da luminária"
+    },
+    {
+     "id": "ponta_esq",
+     "p": [
+      -0.5,
+      0.0
+     ],
+     "direcao": 180,
+     "descricao": "ponta esquerda"
+    },
+    {
+     "id": "ponta_dir",
+     "p": [
+      0.5,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "ponta direita"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.17,
+    0.5,
+    0.17
+   ]
+  },
+  {
+   "id": "quadro_distribuicao",
+   "classe": "simbolo",
+   "tipo": "quadro",
+   "nome": "Quadro de distribuição",
+   "descricao": "Quadro de distribuição de circuitos (retângulo cheio).",
+   "bloco": "CADIA_QUADRO_DISTRIBUICAO",
+   "tamanho_mm": 8.0,
+   "camada": "ELE-QUADROS",
+   "cor": 1,
+   "primitivas": [
+    {
+     "t": "solido",
+     "p": [
+      [
+       -0.5,
+       -0.3
+      ],
+      [
+       0.5,
+       -0.3
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       -0.5,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "NOME",
+     "padrao": "QD1",
+     "formato": "texto",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.0,
+      -0.55
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Identificação",
+     "alinhar": "centro"
+    }
+   ],
+   "portas": [
+    {
+     "id": "alimentacao",
+     "p": [
+      0.0,
+      0.3
+     ],
+     "direcao": 90,
+     "descricao": "lado de cima"
+    },
+    {
+     "id": "saida",
+     "p": [
+      0.0,
+      -0.3
+     ],
+     "direcao": 270,
+     "descricao": "lado de baixo"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.3,
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "id": "quadro_medicao",
+   "classe": "simbolo",
+   "tipo": "medicao",
+   "nome": "Quadro de medição",
+   "descricao": "Caixa/quadro de medição (retângulo com a letra M).",
+   "bloco": "CADIA_QUADRO_MEDICAO",
+   "tamanho_mm": 8.0,
+   "camada": "ELE-QUADROS",
+   "cor": 1,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       -0.5,
+       -0.3
+      ],
+      [
+       0.5,
+       -0.3
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       -0.5,
+       0.3
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "texto",
+     "s": "M",
+     "p": [
+      0,
+      0
+     ],
+     "h": 0.45
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "NOME",
+     "padrao": "QM",
+     "formato": "texto",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.0,
+      -0.55
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Identificação",
+     "alinhar": "centro"
+    }
+   ],
+   "portas": [
+    {
+     "id": "alimentacao",
+     "p": [
+      0.0,
+      0.3
+     ],
+     "direcao": 90,
+     "descricao": "lado de cima"
+    },
+    {
+     "id": "saida",
+     "p": [
+      0.0,
+      -0.3
+     ],
+     "direcao": 270,
+     "descricao": "lado de baixo"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.3,
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "id": "caixa_passagem_parede",
+   "classe": "simbolo",
+   "tipo": "caixa_passagem",
+   "nome": "Caixa de passagem na parede",
+   "descricao": "Caixa de passagem/derivação embutida na parede (quadrado com uma diagonal).",
+   "bloco": "CADIA_CAIXA_PASSAGEM_PAREDE",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-CAIXAS",
+   "cor": 5,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       -0.45,
+       -0.45
+      ],
+      [
+       0.45,
+       -0.45
+      ],
+      [
+       0.45,
+       0.45
+      ],
+      [
+       -0.45,
+       0.45
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.45,
+       -0.45
+      ],
+      [
+       0.45,
+       0.45
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "ALTURA",
+     "padrao": "0,30m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "centro da caixa"
+    }
+   ],
+   "caixa": [
+    -0.45,
+    -0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "caixa_passagem_piso",
+   "classe": "simbolo",
+   "tipo": "caixa_passagem",
+   "nome": "Caixa de passagem no piso",
+   "descricao": "Caixa de passagem embutida no piso ou na laje (quadrado com as duas diagonais).",
+   "bloco": "CADIA_CAIXA_PASSAGEM_PISO",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-CAIXAS",
+   "cor": 5,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       -0.45,
+       -0.45
+      ],
+      [
+       0.45,
+       -0.45
+      ],
+      [
+       0.45,
+       0.45
+      ],
+      [
+       -0.45,
+       0.45
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.45,
+       -0.45
+      ],
+      [
+       0.45,
+       0.45
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.45,
+       0.45
+      ],
+      [
+       0.45,
+       -0.45
+      ]
+     ]
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "ALTURA",
+     "padrao": "piso",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "centro da caixa"
+    }
+   ],
+   "caixa": [
+    -0.45,
+    -0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "eletroduto_sobe",
+   "classe": "simbolo",
+   "tipo": "eletroduto_vertical",
+   "nome": "Eletroduto que sobe",
+   "descricao": "Eletroduto que sobe (sai do plano da planta para cima): círculo com triângulo cheio apontando para cima.",
+   "bloco": "CADIA_ELETRODUTO_SOBE",
+   "tamanho_mm": 4.0,
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 6,
+   "primitivas": [
+    {
+     "t": "circulo",
+     "c": [
+      0,
+      0
+     ],
+     "r": 0.45
+    },
+    {
+     "t": "solido",
+     "p": [
+      [
+       -0.22,
+       -0.18
+      ],
+      [
+       0.22,
+       -0.18
+      ],
+      [
+       0.0,
+       0.26
+      ]
+     ]
+    }
+   ],
+   "atributos": [],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "eixo do eletroduto"
+    }
+   ],
+   "caixa": [
+    -0.45,
+    -0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "eletroduto_desce",
+   "classe": "simbolo",
+   "tipo": "eletroduto_vertical",
+   "nome": "Eletroduto que desce",
+   "descricao": "Eletroduto que desce (sai do plano da planta para baixo): círculo com triângulo cheio apontando para baixo.",
+   "bloco": "CADIA_ELETRODUTO_DESCE",
+   "tamanho_mm": 4.0,
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 6,
+   "primitivas": [
+    {
+     "t": "circulo",
+     "c": [
+      0,
+      0
+     ],
+     "r": 0.45
+    },
+    {
+     "t": "solido",
+     "p": [
+      [
+       -0.22,
+       0.18
+      ],
+      [
+       0.22,
+       0.18
+      ],
+      [
+       0.0,
+       -0.26
+      ]
+     ]
+    }
+   ],
+   "atributos": [],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "eixo do eletroduto"
+    }
+   ],
+   "caixa": [
+    -0.45,
+    -0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "eletroduto_passa",
+   "classe": "simbolo",
+   "tipo": "eletroduto_vertical",
+   "nome": "Eletroduto que passa",
+   "descricao": "Eletroduto que atravessa o plano (sobe e desce no mesmo ponto): círculo com disco no centro.",
+   "bloco": "CADIA_ELETRODUTO_PASSA",
+   "tamanho_mm": 4.0,
+   "camada": "ELE-ELETRODUTOS",
+   "cor": 6,
+   "primitivas": [
+    {
+     "t": "circulo",
+     "c": [
+      0,
+      0
+     ],
+     "r": 0.45
+    },
+    {
+     "t": "disco",
+     "c": [
+      0,
+      0
+     ],
+     "r": 0.17
+    }
+   ],
+   "atributos": [],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      0.0
+     ],
+     "direcao": 0,
+     "descricao": "eixo do eletroduto"
+    }
+   ],
+   "caixa": [
+    -0.45,
+    -0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "campainha",
+   "classe": "simbolo",
+   "tipo": "campainha",
+   "nome": "Campainha",
+   "descricao": "Campainha ou cigarra (círculo com um sino).",
+   "bloco": "CADIA_CAMPAINHA",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-CAMPAINHA",
+   "cor": 40,
+   "primitivas": [
+    {
+     "t": "circulo",
+     "c": [
+      0,
+      0
+     ],
+     "r": 0.45
+    },
+    {
+     "t": "arco",
+     "c": [
+      0,
+      -0.08
+     ],
+     "r": 0.22,
+     "a0": 0,
+     "a1": 180
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.22,
+       -0.08
+      ],
+      [
+       0.22,
+       -0.08
+      ]
+     ]
+    },
+    {
+     "t": "disco",
+     "c": [
+      0,
+      -0.18
+     ],
+     "r": 0.05
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.65,
+      0.0
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "ALTURA",
+     "padrao": "2,20m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      -0.45
+     ],
+     "direcao": 270,
+     "descricao": "junto à parede"
+    }
+   ],
+   "caixa": [
+    -0.45,
+    -0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "botao_campainha",
+   "classe": "simbolo",
+   "tipo": "campainha",
+   "nome": "Botão de campainha",
+   "descricao": "Botão (pulsador) de campainha: círculo com a letra B.",
+   "bloco": "CADIA_BOTAO_CAMPAINHA",
+   "tamanho_mm": 4.0,
+   "camada": "ELE-CAMPAINHA",
+   "cor": 40,
+   "primitivas": [
+    {
+     "t": "circulo",
+     "c": [
+      0,
+      0
+     ],
+     "r": 0.4
+    },
+    {
+     "t": "texto",
+     "s": "B",
+     "p": [
+      0,
+      0
+     ],
+     "h": 0.45
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "ALTURA",
+     "padrao": "1,10m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      -0.4
+     ],
+     "direcao": 270,
+     "descricao": "junto à parede"
+    }
+   ],
+   "caixa": [
+    -0.4,
+    -0.4,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "id": "telefone",
+   "classe": "simbolo",
+   "tipo": "telefone_dados",
+   "nome": "Ponto de telefone",
+   "descricao": "Ponto de telefone (losango com T).",
+   "bloco": "CADIA_TELEFONE",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-TELECOM",
+   "cor": 140,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       0,
+       -0.5
+      ],
+      [
+       -0.5,
+       0
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "texto",
+     "s": "T",
+     "p": [
+      0,
+      0
+     ],
+     "h": 0.38
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "ALTURA",
+     "padrao": "0,30m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      -0.5
+     ],
+     "direcao": 270,
+     "descricao": "ponta de baixo"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "dados",
+   "classe": "simbolo",
+   "tipo": "telefone_dados",
+   "nome": "Ponto de dados (rede)",
+   "descricao": "Ponto de dados/rede lógica (losango com D).",
+   "bloco": "CADIA_DADOS",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-TELECOM",
+   "cor": 140,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       0,
+       -0.5
+      ],
+      [
+       -0.5,
+       0
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "texto",
+     "s": "D",
+     "p": [
+      0,
+      0
+     ],
+     "h": 0.38
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "ALTURA",
+     "padrao": "0,30m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      -0.5
+     ],
+     "direcao": 270,
+     "descricao": "ponta de baixo"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "tv",
+   "classe": "simbolo",
+   "tipo": "tv_antena",
+   "nome": "Ponto de TV",
+   "descricao": "Ponto de TV/antena (losango com TV).",
+   "bloco": "CADIA_TV",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-TELECOM",
+   "cor": 140,
+   "primitivas": [
+    {
+     "t": "poli",
+     "p": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       0,
+       -0.5
+      ],
+      [
+       -0.5,
+       0
+      ]
+     ],
+     "fechada": true
+    },
+    {
+     "t": "texto",
+     "s": "TV",
+     "p": [
+      0,
+      0
+     ],
+     "h": 0.3
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "ALTURA",
+     "padrao": "0,30m",
+     "formato": "texto",
+     "unidade": null,
+     "constante": true,
+     "pos": [
+      0.65,
+      -0.7
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Altura de instalação",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      -0.5
+     ],
+     "direcao": 270,
+     "descricao": "ponta de baixo"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "sensor_presenca",
+   "classe": "simbolo",
+   "tipo": "sensor",
+   "nome": "Sensor de presença",
+   "descricao": "Sensor de presença (círculo com ondas de detecção).",
+   "bloco": "CADIA_SENSOR_PRESENCA",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-SENSOR",
+   "cor": 50,
+   "primitivas": [
+    {
+     "t": "circulo",
+     "c": [
+      -0.15,
+      0
+     ],
+     "r": 0.28
+    },
+    {
+     "t": "disco",
+     "c": [
+      -0.15,
+      0
+     ],
+     "r": 0.07
+    },
+    {
+     "t": "arco",
+     "c": [
+      -0.15,
+      0
+     ],
+     "r": 0.42,
+     "a0": -35,
+     "a1": 35
+    },
+    {
+     "t": "arco",
+     "c": [
+      -0.15,
+      0
+     ],
+     "r": 0.56,
+     "a0": -35,
+     "a1": 35
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.0,
+      -0.55
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      -0.43,
+      0.0
+     ],
+     "direcao": 180,
+     "descricao": "lado oposto às ondas"
+    }
+   ],
+   "caixa": [
+    -0.43,
+    -0.3212,
+    0.41,
+    0.3212
+   ]
+  },
+  {
+   "id": "motor",
+   "classe": "simbolo",
+   "tipo": "equipamento",
+   "nome": "Motor",
+   "descricao": "Motor elétrico (círculo com a letra M).",
+   "bloco": "CADIA_MOTOR",
+   "tamanho_mm": 8.0,
+   "camada": "ELE-FORCA",
+   "cor": 1,
+   "primitivas": [
+    {
+     "t": "circulo",
+     "c": [
+      0,
+      0
+     ],
+     "r": 0.5
+    },
+    {
+     "t": "texto",
+     "s": "M",
+     "p": [
+      0,
+      0
+     ],
+     "h": 0.55
+    }
+   ],
+   "atributos": [
+    {
+     "tag": "CIRCUITO",
+     "padrao": "",
+     "formato": "circuito",
+     "unidade": null,
+     "constante": false,
+     "pos": [
+      0.7,
+      0.0
+     ],
+     "altura": 0.3,
+     "visivel": true,
+     "prompt": "Circuito (ex.: 1, C1)",
+     "alinhar": "esq"
+    },
+    {
+     "tag": "POTENCIA",
+     "padrao": "1CV",
+     "formato": "numero_unidade",
+     "unidade": "CV",
+     "constante": false,
+     "pos": [
+      0.7,
+      -0.35
+     ],
+     "altura": 0.3,
+     "visivel": false,
+     "prompt": "Potência (ex.: 100VA)",
+     "alinhar": "esq"
+    }
+   ],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      -0.5
+     ],
+     "direcao": 270,
+     "descricao": "borda de baixo"
+    }
+   ],
+   "caixa": [
+    -0.5,
+    -0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "aterramento",
+   "classe": "simbolo",
+   "tipo": "outro",
+   "nome": "Aterramento",
+   "descricao": "Ponto de aterramento (haste e três traços decrescentes).",
+   "bloco": "CADIA_ATERRAMENTO",
+   "tamanho_mm": 5.0,
+   "camada": "ELE-ATERRAMENTO",
+   "cor": 3,
+   "primitivas": [
+    {
+     "t": "linha",
+     "p": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0,
+       0.15
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.4,
+       0.15
+      ],
+      [
+       0.4,
+       0.15
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.27,
+       0
+      ],
+      [
+       0.27,
+       0
+      ]
+     ]
+    },
+    {
+     "t": "linha",
+     "p": [
+      [
+       -0.13,
+       -0.15
+      ],
+      [
+       0.13,
+       -0.15
+      ]
+     ]
+    }
+   ],
+   "atributos": [],
+   "portas": [
+    {
+     "id": "ligacao",
+     "p": [
+      0.0,
+      0.5
+     ],
+     "direcao": 90,
+     "descricao": "topo da haste"
+    }
+   ],
+   "caixa": [
+    -0.4,
+    -0.15,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "id": "eletroduto_laje",
+   "classe": "percurso",
+   "tipo": "eletroduto",
+   "nome": "Eletroduto embutido na laje/teto",
+   "descricao": "Eletroduto embutido na laje ou no forro (linha contínua). Use para os circuitos que correm pelo teto.",
+   "perfil": [
+    {
+     "fator": 0.0,
+     "camada": "ELE-ELETRODUTO-TETO",
+     "cor": 6,
+     "tipo_linha": "Continuous"
+    }
+   ],
+   "largura_mm": 0.0,
+   "variantes_mm": {},
+   "tampa": "aberta",
+   "cantos": "vivo",
+   "anotacao": {
+    "formato": "bitola",
+    "exemplo": "Ø20",
+    "posicao": "meio"
+   }
+  },
+  {
+   "id": "eletroduto_parede",
+   "classe": "percurso",
+   "tipo": "eletroduto",
+   "nome": "Eletroduto embutido na parede",
+   "descricao": "Eletroduto embutido na parede ou aparente em parede (linha traço e ponto).",
+   "perfil": [
+    {
+     "fator": 0.0,
+     "camada": "ELE-ELETRODUTO-PAREDE",
+     "cor": 6,
+     "tipo_linha": "CADIA_TRACO_PONTO"
+    }
+   ],
+   "largura_mm": 0.0,
+   "variantes_mm": {},
+   "tampa": "aberta",
+   "cantos": "vivo",
+   "anotacao": {
+    "formato": "bitola",
+    "exemplo": "Ø20",
+    "posicao": "meio"
+   }
+  },
+  {
+   "id": "eletroduto_piso",
+   "classe": "percurso",
+   "tipo": "eletroduto",
+   "nome": "Eletroduto embutido no piso",
+   "descricao": "Eletroduto embutido no piso ou contrapiso (linha tracejada).",
+   "perfil": [
+    {
+     "fator": 0.0,
+     "camada": "ELE-ELETRODUTO-PISO",
+     "cor": 6,
+     "tipo_linha": "CADIA_TRACEJADA"
+    }
+   ],
+   "largura_mm": 0.0,
+   "variantes_mm": {},
+   "tampa": "aberta",
+   "cantos": "vivo",
+   "anotacao": {
+    "formato": "bitola",
+    "exemplo": "Ø20",
+    "posicao": "meio"
+   }
+  },
+  {
+   "id": "eletrocalha",
+   "classe": "percurso",
+   "tipo": "eletrocalha",
+   "nome": "Eletrocalha",
+   "descricao": "Eletrocalha lisa fechada com tampa: duas bordas contínuas e tampa reta nas pontas. Escolha a largura pela variante.",
+   "perfil": [
+    {
+     "fator": 1.0,
+     "camada": "ELE-ELETROCALHA",
+     "cor": 4,
+     "tipo_linha": "Continuous"
+    },
+    {
+     "fator": -1.0,
+     "camada": "ELE-ELETROCALHA",
+     "cor": 4,
+     "tipo_linha": "Continuous"
+    }
+   ],
+   "largura_mm": 100.0,
+   "variantes_mm": {
+    "Eletrocalha 50": 50.0,
+    "Eletrocalha 100": 100.0,
+    "Eletrocalha 150": 150.0,
+    "Eletrocalha 200": 200.0,
+    "Eletrocalha 300": 300.0
+   },
+   "tampa": "reta",
+   "cantos": "vivo",
+   "anotacao": {
+    "formato": "texto",
+    "exemplo": "100x50",
+    "posicao": "meio"
+   }
+  },
+  {
+   "id": "perfilado",
+   "classe": "percurso",
+   "tipo": "perfilado",
+   "nome": "Perfilado",
+   "descricao": "Perfilado (canal perfurado) aberto: duas bordas tracejadas. Escolha a largura pela variante.",
+   "perfil": [
+    {
+     "fator": 1.0,
+     "camada": "ELE-PERFILADO",
+     "cor": 4,
+     "tipo_linha": "CADIA_TRACEJADA"
+    },
+    {
+     "fator": -1.0,
+     "camada": "ELE-PERFILADO",
+     "cor": 4,
+     "tipo_linha": "CADIA_TRACEJADA"
+    }
+   ],
+   "largura_mm": 50.0,
+   "variantes_mm": {
+    "Perfilado 50": 50.0,
+    "Perfilado 100": 100.0,
+    "Perfilado 150": 150.0
+   },
+   "tampa": "aberta",
+   "cantos": "vivo",
+   "anotacao": {
+    "formato": "texto",
+    "exemplo": "38x38",
+    "posicao": "meio"
+   }
+  },
+  {
+   "id": "leito",
+   "classe": "percurso",
+   "tipo": "leito",
+   "nome": "Leito para cabos",
+   "descricao": "Leito (escada) para cabos: duas bordas contínuas e o eixo tracejado. Escolha a largura pela variante.",
+   "perfil": [
+    {
+     "fator": 1.0,
+     "camada": "ELE-LEITO",
+     "cor": 4,
+     "tipo_linha": "Continuous"
+    },
+    {
+     "fator": -1.0,
+     "camada": "ELE-LEITO",
+     "cor": 4,
+     "tipo_linha": "Continuous"
+    },
+    {
+     "fator": 0.0,
+     "camada": "ELE-LEITO",
+     "cor": 4,
+     "tipo_linha": "CADIA_TRACEJADA"
+    }
+   ],
+   "largura_mm": 200.0,
+   "variantes_mm": {
+    "Leito 50": 50.0,
+    "Leito 100": 100.0,
+    "Leito 150": 150.0,
+    "Leito 200": 200.0,
+    "Leito 300": 300.0
+   },
+   "tampa": "aberta",
+   "cantos": "vivo",
+   "anotacao": {
+    "formato": "texto",
+    "exemplo": "300x100",
+    "posicao": "meio"
+   }
+  },
+  {
+   "id": "fiacao",
+   "classe": "percurso",
+   "tipo": "fiacao",
+   "nome": "Fiação (condutores)",
+   "descricao": "Trecho de fiação/condutores, com a anotação da seção (por exemplo #2,5).",
+   "perfil": [
+    {
+     "fator": 0.0,
+     "camada": "ELE-FIACAO",
+     "cor": 3,
+     "tipo_linha": "Continuous"
+    }
+   ],
+   "largura_mm": 0.0,
+   "variantes_mm": {},
+   "tampa": "aberta",
+   "cantos": "vivo",
+   "anotacao": {
+    "formato": "secao",
+    "exemplo": "#2,5",
+    "posicao": "meio"
+   }
+  }
+ ]
+}

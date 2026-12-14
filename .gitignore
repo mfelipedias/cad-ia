@@ -1,0 +1,33 @@
+ferramentas/
+dados/
+amostras/reais/
+**/__pycache__/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+*.pyc
+.env
+
+# conversão: corpus de teste (baixado/copiado) e amostra grande (regenerável por gerar.py)
+amostras/corpus/
+amostras/corpus-libredwg/
+amostras/sintetica/planta-grande.dxf
+
+# banco de pedidos de referência da IA (tests/test_ia_real.py)
+backend/tests/saida/
+
+# ambiente, editores, agentes e lixo local
+.env.*
+!.env.example
+.venv/
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+__pycache__/
+.claude/
+.vscode/
+.idea/
+*.log
+.DS_Store
+frontend/capturas/

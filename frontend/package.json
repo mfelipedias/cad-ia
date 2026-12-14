@@ -1,0 +1,24 @@
+{
+  "name": "cad-ia-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "vite --mode mock",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 18311"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "dxf-viewer": "^1.0.51",
+    "preact": "^11.3.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.186.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

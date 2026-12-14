@@ -1,0 +1,6 @@
+NotoSans-Regular.ttf: Noto Sans (versão 2.004).
+Copyright 2015 Google LLC. All Rights Reserved. Noto é marca da Google LLC.
+Licença: SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+O texto completo da licença é distribuído com a fonte original (https://fonts.google.com/noto)
+e está em https://openfontlicense.org/ofl-faq/ e https://scripts.sil.org/OFL.
+Usada pelo dxf-viewer para desenhar os textos da planta (cobre acentos do português).

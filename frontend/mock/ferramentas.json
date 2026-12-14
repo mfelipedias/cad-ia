@@ -1,0 +1,2033 @@
+[
+ {
+  "nome": "selecionar",
+  "descricao": "Seleciona numa área (marcação ou caixa) com filtros; devolve S1, S2... para o campo `selecao`.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "marcacao": {
+     "description": "M1... (ou a caixa x0..y1)",
+     "type": "string"
+    },
+    "x0": {
+     "type": "number"
+    },
+    "y0": {
+     "type": "number"
+    },
+    "x1": {
+     "type": "number"
+    },
+    "y1": {
+     "type": "number"
+    },
+    "modo": {
+     "default": "janela",
+     "enum": [
+      "janela",
+      "cruzando"
+     ],
+     "type": "string"
+    },
+    "camadas": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "tipos": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "excluir_camadas": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "consultar_regiao",
+  "descricao": "Entidades que tocam a região (versão base, sem o rascunho).",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "x0": {
+     "type": "number"
+    },
+    "y0": {
+     "type": "number"
+    },
+    "x1": {
+     "type": "number"
+    },
+    "y1": {
+     "type": "number"
+    },
+    "camadas": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "tipos": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "limite": {
+     "default": 80,
+     "maximum": 500,
+     "minimum": 1,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "x0",
+    "y0",
+    "x1",
+    "y1"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "buscar",
+  "descricao": "Busca por texto (inclui atributos), camada, bloco e/ou tipo; nomes aceitam * e ?.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "texto": {
+     "type": "string"
+    },
+    "camada": {
+     "type": "string"
+    },
+    "bloco": {
+     "type": "string"
+    },
+    "tipo": {
+     "type": "string"
+    },
+    "regiao": {
+     "description": "[x0, y0, x1, y1]",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "limite": {
+     "default": 50,
+     "maximum": 300,
+     "minimum": 1,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "obter_entidade",
+  "descricao": "Dados completos de uma entidade.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "handle": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "handle"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "listar_camadas",
+  "descricao": "Camadas com cor, quantidade e estado.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {},
+   "type": "object"
+  }
+ },
+ {
+  "nome": "listar_blocos",
+  "descricao": "Blocos do desenho (mais usados primeiro) com TAGs, quantidade, tamanho e camada.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {},
+   "type": "object"
+  }
+ },
+ {
+  "nome": "pontos_notaveis",
+  "descricao": "Pontos de encaixe (fim, meio, centro, quadrante, inserção) na região; use em vez de chutar.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "x0": {
+     "type": "number"
+    },
+    "y0": {
+     "type": "number"
+    },
+    "x1": {
+     "type": "number"
+    },
+    "y1": {
+     "type": "number"
+    },
+    "limite": {
+     "default": 100,
+     "maximum": 300,
+     "minimum": 1,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "x0",
+    "y0",
+    "x1",
+    "y1"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "ver_regiao",
+  "descricao": "PNG da região, com o rascunho (verde novo, vermelho apagado, laranja mudado) e as marcações.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "x0": {
+     "type": "number"
+    },
+    "y0": {
+     "type": "number"
+    },
+    "x1": {
+     "type": "number"
+    },
+    "y1": {
+     "type": "number"
+    },
+    "largura": {
+     "default": 1200,
+     "maximum": 2000,
+     "minimum": 200,
+     "type": "integer"
+    },
+    "com_rascunho": {
+     "default": true,
+     "type": "boolean"
+    },
+    "com_marcacoes": {
+     "default": true,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "x0",
+    "y0",
+    "x1",
+    "y1"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "inserir_bloco",
+  "descricao": "Insere um bloco existente (tomada, luminária...) com atributos.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "bloco": {
+     "type": "string"
+    },
+    "ponto": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "camada": {
+     "description": "padrão: a usual do bloco",
+     "type": "string"
+    },
+    "rotacao": {
+     "type": "number"
+    },
+    "escala": {
+     "default": 1.0,
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "atributos": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "TAG: valor",
+     "type": "object"
+    }
+   },
+   "required": [
+    "bloco",
+    "ponto"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "desenhar_linha",
+  "descricao": "Desenha uma linha.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "inicio": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "fim": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "camada": {
+     "type": "string"
+    },
+    "cor": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "inicio",
+    "fim",
+    "camada"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "desenhar_polilinha",
+  "descricao": "Desenha uma polilinha (eletroduto, contorno...).",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "pontos": {
+     "items": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array"
+     },
+     "type": "array"
+    },
+    "camada": {
+     "type": "string"
+    },
+    "fechada": {
+     "type": "boolean"
+    },
+    "bulges": {
+     "description": "1 por vértice",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "largura": {
+     "type": "number"
+    },
+    "cor": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "pontos",
+    "camada"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "desenhar_circulo",
+  "descricao": "Desenha um círculo.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "centro": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "raio": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "camada": {
+     "type": "string"
+    },
+    "cor": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "centro",
+    "raio",
+    "camada"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "desenhar_arco",
+  "descricao": "Desenha um arco.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "centro": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "raio": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "angulo_inicial": {
+     "type": "number"
+    },
+    "angulo_final": {
+     "type": "number"
+    },
+    "camada": {
+     "type": "string"
+    },
+    "cor": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "centro",
+    "raio",
+    "angulo_inicial",
+    "angulo_final",
+    "camada"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "escrever_texto",
+  "descricao": "Escreve um texto.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "ponto": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "texto": {
+     "type": "string"
+    },
+    "camada": {
+     "type": "string"
+    },
+    "altura": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "rotacao": {
+     "type": "number"
+    },
+    "alinhamento": {
+     "description": "LEFT, CENTER, MIDDLE_CENTER...",
+     "type": "string"
+    },
+    "multilinha": {
+     "type": "boolean"
+    },
+    "estilo": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "ponto",
+    "texto",
+    "camada"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "mover",
+  "descricao": "Move entidades por dx/dy ou de/para.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "dx": {
+     "type": "number"
+    },
+    "dy": {
+     "type": "number"
+    },
+    "de": {
+     "description": "com para, em vez de dx/dy",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "para": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "copiar",
+  "descricao": "Copia entidades deslocadas por dx/dy ou de/para.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "dx": {
+     "type": "number"
+    },
+    "dy": {
+     "type": "number"
+    },
+    "de": {
+     "description": "com para, em vez de dx/dy",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "para": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "vezes": {
+     "default": 1,
+     "description": "cópias em fileira",
+     "maximum": 50,
+     "minimum": 1,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "girar",
+  "descricao": "Gira entidades em torno de um ponto.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "angulo": {
+     "type": "number"
+    },
+    "centro": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "angulo"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "apagar",
+  "descricao": "Apaga entidades.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "alterar_propriedades",
+  "descricao": "Muda camada e/ou cor.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "camada": {
+     "type": "string"
+    },
+    "cor": {
+     "maximum": 256,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "alterar_atributos",
+  "descricao": "Muda valores de atributos de blocos.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "atributos": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "TAG: valor",
+     "type": "object"
+    }
+   },
+   "required": [
+    "atributos"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "alterar_texto",
+  "descricao": "Troca o conteúdo de um TEXT/MTEXT.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handle": {
+     "type": "string"
+    },
+    "texto": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "handle",
+    "texto"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "ver_rascunho",
+  "descricao": "Operações do rascunho e resumo da prévia.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {},
+   "type": "object"
+  }
+ },
+ {
+  "nome": "desfazer_operacao",
+  "descricao": "Remove a última operação do rascunho.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {},
+   "type": "object"
+  }
+ },
+ {
+  "nome": "espelhar",
+  "descricao": "Espelha pela reta p1-p2 (textos continuam legíveis).",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "p1": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "p2": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "manter_original": {
+     "default": true,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "p1",
+    "p2"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "escalar",
+  "descricao": "Escala entidades a partir de um ponto base.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "fator": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "base": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "fator"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "matriz_retangular",
+  "descricao": "Copia entidades em linhas e colunas.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "linhas": {
+     "default": 1,
+     "maximum": 100,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "colunas": {
+     "default": 1,
+     "maximum": 100,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "dx": {
+     "description": "entre colunas",
+     "type": "number"
+    },
+    "dy": {
+     "description": "entre linhas",
+     "type": "number"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "matriz_polar",
+  "descricao": "Copia entidades em volta de um centro.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "centro": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "quantidade": {
+     "description": "itens, contando o original",
+     "maximum": 360,
+     "minimum": 2,
+     "type": "integer"
+    },
+    "angulo_total": {
+     "default": 360.0,
+     "type": "number"
+    },
+    "girar_itens": {
+     "default": true,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "centro",
+    "quantidade"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "offset",
+  "descricao": "Paralela (offset) de linha, arco, círculo ou polilinha.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handle": {
+     "type": "string"
+    },
+    "distancia": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "lado": {
+     "description": "ponto do lado",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "camada": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "handle",
+    "distancia",
+    "lado"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "aparar",
+  "descricao": "Apara (trim) o trecho do objeto, entre arestas de corte, que fica no ponto.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handle": {
+     "type": "string"
+    },
+    "ponto": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "arestas": {
+     "description": "vazio = tudo o que encosta",
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "description": "arestas",
+     "type": "string"
+    }
+   },
+   "required": [
+    "handle",
+    "ponto"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "estender",
+  "descricao": "Estende (extend) a ponta mais perto do ponto até a aresta limite.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handle": {
+     "type": "string"
+    },
+    "ponto": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "arestas": {
+     "description": "vazio = tudo o que encosta",
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "description": "arestas",
+     "type": "string"
+    }
+   },
+   "required": [
+    "handle",
+    "ponto"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "concordar",
+  "descricao": "Concorda (fillet) duas linhas, ou os cantos de uma polilinha.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "raio": {
+     "description": "0 = canto vivo",
+     "minimum": 0,
+     "type": "number"
+    },
+    "pontos": {
+     "description": "lado a manter, 1 por linha",
+     "items": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "editar_vertices",
+  "descricao": "Insere, move ou remove um vértice de polilinha.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handle": {
+     "type": "string"
+    },
+    "acao": {
+     "enum": [
+      "inserir",
+      "mover",
+      "remover"
+     ],
+     "type": "string"
+    },
+    "indice": {
+     "description": "0 = 1º; inserir: após ele",
+     "minimum": 0,
+     "type": "integer"
+    },
+    "ponto": {
+     "description": "posição nova",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "perto": {
+     "description": "sem indice: o vértice/trecho mais perto",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "handle",
+    "acao"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "combinar_propriedades",
+  "descricao": "Copia camada, cor e tipo de linha da origem para os alvos (matchprop).",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "origem": {
+     "type": "string"
+    },
+    "propriedades": {
+     "description": "padrão: todas",
+     "items": {
+      "enum": [
+       "camada",
+       "cor",
+       "tipo_linha",
+       "espessura",
+       "escala_tipo_linha"
+      ],
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "origem"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "cotar",
+  "descricao": "Cota linear (p1, p2, posicao) ou de raio/diâmetro (handle), no estilo do desenho.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "tipo": {
+     "enum": [
+      "horizontal",
+      "vertical",
+      "alinhada",
+      "raio",
+      "diametro"
+     ],
+     "type": "string"
+    },
+    "p1": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "p2": {
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "posicao": {
+     "description": "ponto da linha de cota",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "handle": {
+     "description": "círculo/arco",
+     "type": "string"
+    },
+    "angulo": {
+     "default": 45.0,
+     "type": "number"
+    },
+    "texto": {
+     "type": "string"
+    },
+    "estilo": {
+     "type": "string"
+    },
+    "camada": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "tipo"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "hachurar",
+  "descricao": "Hachura polilinhas fechadas/círculos (handles), um contorno (pontos) ou a região em volta de ponto_interno.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "pontos": {
+     "description": "contorno",
+     "items": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array"
+     },
+     "type": "array"
+    },
+    "ponto_interno": {
+     "description": "acha o contorno em volta",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "padrao": {
+     "default": "SOLID",
+     "description": "ANSI31, AR-CONC, NET...",
+     "type": "string"
+    },
+    "escala": {
+     "default": 1.0,
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "angulo": {
+     "type": "number"
+    },
+    "camada": {
+     "type": "string"
+    },
+    "cor": {
+     "maximum": 256,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "medir",
+  "descricao": "Mede distâncias entre pontos e comprimento, área e interseções de entidades.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "pontos": {
+     "items": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array"
+     },
+     "type": "array"
+    },
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "intersecoes": {
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "renomear_camada",
+  "descricao": "Renomeia uma camada (as entidades acompanham).",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "de": {
+     "type": "string"
+    },
+    "para": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "de",
+    "para"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "mesclar_camadas",
+  "descricao": "Move o conteúdo das origens para o destino e apaga as origens.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "origens": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "destino": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "origens",
+    "destino"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "propriedades_camada",
+  "descricao": "Muda cor, tipo de linha, espessura e estados da camada.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "camada": {
+     "type": "string"
+    },
+    "cor": {
+     "maximum": 255,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "tipo_linha": {
+     "type": "string"
+    },
+    "espessura": {
+     "description": "centésimos de mm",
+     "maximum": 211,
+     "minimum": -3,
+     "type": "integer"
+    },
+    "plotavel": {
+     "type": "boolean"
+    },
+    "congelada": {
+     "type": "boolean"
+    },
+    "desligada": {
+     "type": "boolean"
+    },
+    "travada": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "camada"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "apagar_camada",
+  "descricao": "Apaga a camada (vazia, ou movendo o conteúdo).",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "camada": {
+     "type": "string"
+    },
+    "mover_para": {
+     "description": "recebe o conteúdo",
+     "type": "string"
+    }
+   },
+   "required": [
+    "camada"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "renomear_bloco",
+  "descricao": "Renomeia um bloco (as inserções acompanham).",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "de": {
+     "type": "string"
+    },
+    "para": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "de",
+    "para"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "substituir_bloco",
+  "descricao": "Troca inserções do bloco de pelo para, mantendo posição, rotação, escala e atributos de mesma TAG.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "description": "só estas inserções; vazio = todas",
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "de": {
+     "type": "string"
+    },
+    "para": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "de",
+    "para"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "limpar_nao_usados",
+  "descricao": "Purge: apaga (ou lista) blocos, camadas e estilos de texto sem uso.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "tipos": {
+     "items": {
+      "enum": [
+       "blocos",
+       "camadas",
+       "estilos"
+      ],
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "so_listar": {
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "listar_estilos",
+  "descricao": "Estilos de texto e de cota, com fonte, altura e uso.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {},
+   "type": "object"
+  }
+ },
+ {
+  "nome": "alterar_estilo_texto",
+  "descricao": "Muda a fonte e/ou a altura fixa de um estilo de texto.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "estilo": {
+     "type": "string"
+    },
+    "fonte": {
+     "description": "ex.: arial.ttf, romans.shx",
+     "type": "string"
+    },
+    "altura": {
+     "description": "0 = variável",
+     "minimum": 0,
+     "type": "number"
+    }
+   },
+   "required": [
+    "estilo"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "padronizar_textos",
+  "descricao": "Aplica estilo, altura e/ou camada aos TEXT/MTEXT dos alvos.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "handles": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "selecao": {
+     "type": "string"
+    },
+    "estilo": {
+     "type": "string"
+    },
+    "altura": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "camada": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "contar",
+  "descricao": "Conta por bloco, bloco+atributo, camada, tipo ou cor (desenho, seleção ou área).",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "selecao": {
+     "type": "string"
+    },
+    "marcacao": {
+     "type": "string"
+    },
+    "regiao": {
+     "description": "x0,y0,x1,y1",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "por": {
+     "default": "bloco",
+     "enum": [
+      "bloco",
+      "atributo",
+      "camada",
+      "tipo",
+      "cor"
+     ],
+     "type": "string"
+    },
+    "atributo": {
+     "description": "TAG",
+     "type": "string"
+    },
+    "bloco": {
+     "description": "filtro, aceita *",
+     "type": "string"
+    },
+    "limite": {
+     "default": 40,
+     "maximum": 300,
+     "minimum": 1,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "contar_semelhantes",
+  "descricao": "Acha formas repetidas que não são bloco (símbolo explodido), em qualquer posição/rotação; devolve seleções.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "selecao": {
+     "type": "string"
+    },
+    "marcacao": {
+     "type": "string"
+    },
+    "regiao": {
+     "description": "x0,y0,x1,y1",
+     "items": {
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "modelo": {
+     "description": "só os iguais a ele",
+     "type": "string"
+    },
+    "modo": {
+     "default": "grupo",
+     "description": "grupo: peças que se tocam",
+     "enum": [
+      "entidade",
+      "grupo"
+     ],
+     "type": "string"
+    },
+    "tamanho_max": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "limite": {
+     "default": 10,
+     "maximum": 50,
+     "minimum": 1,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "classificar_simbolos",
+  "descricao": "Classifica os blocos do desenho em símbolos elétricos (TUG, TUE, interruptor, ponto de luz, quadro...) pelo catálogo; devolve contagem, confiança e os não classificados.",
+  "grupo": "eletrica",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "limite": {
+     "default": 30,
+     "description": "Máximo de blocos listados por grupo",
+     "maximum": 200,
+     "minimum": 1,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "quantitativo",
+  "descricao": "Quantitativo elétrico: símbolos por categoria/bloco/camada e metragem de eletroduto por camada e bitola (em metros).",
+  "grupo": "eletrica",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "incluir_fiacao": {
+     "description": "Inclui estimativa grosseira de cabos por seção",
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "quadro_de_cargas",
+  "descricao": "Quadro de cargas por circuito: potência (VA/W), tensão, fases, corrente, disjuntor e seção sugeridos (NBR 5410), balanceamento de fases e totais.",
+  "grupo": "eletrica",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "quadro": {
+     "description": "Nome do quadro; vazio = todos",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "verificar_nbr5410",
+  "descricao": "Verifica o projeto pela NBR 5410 (seção mínima, coordenação, queda de tensão, circuitos independentes, separação iluminação/tomadas, previsão mínima por cômodo).",
+  "grupo": "eletrica",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "incluir_ok": {
+     "description": "Inclui também os itens aprovados",
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "calcular_queda_tensao",
+  "descricao": "Queda de tensão de um trecho (NBR 5410 6.2.7): % e status frente ao limite.",
+  "grupo": "eletrica",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "corrente_a": {
+     "description": "ou potencia_va",
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "potencia_va": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "tensao_v": {
+     "description": "Tensão do circuito: F-N no mono, F-F no bi e no tri",
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "comprimento_m": {
+     "minimum": 0,
+     "type": "number"
+    },
+    "secao_mm2": {
+     "description": "1,5 a 120",
+     "type": "number"
+    },
+    "esquema": {
+     "default": "mono",
+     "description": "mono = F+N; bi = F+F; tri = 3F",
+     "enum": [
+      "mono",
+      "bi",
+      "tri"
+     ],
+     "type": "string"
+    },
+    "fator_potencia": {
+     "default": 1.0,
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "type": "number"
+    },
+    "classe_condutor": {
+     "default": 5,
+     "enum": [
+      2,
+      5
+     ],
+     "type": "integer"
+    },
+    "trecho": {
+     "default": "terminal",
+     "enum": [
+      "terminal",
+      "total"
+     ],
+     "type": "string"
+    },
+    "origem": {
+     "default": "entrega_bt",
+     "enum": [
+      "entrega_bt",
+      "transformador_proprio",
+      "transformador_distribuidora",
+      "gerador"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "tensao_v",
+    "comprimento_m",
+    "secao_mm2"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "dimensionar_condutor",
+  "descricao": "Disjuntor e seção do condutor pela NBR 5410 (Tabelas 36/40/42/47, 5.3.4.1 e queda de tensão se houver comprimento).",
+  "grupo": "eletrica",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "corrente_a": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "potencia_va": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "tensao_v": {
+     "description": "Tensão do circuito (obrigatória com potencia_va ou comprimento)",
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "tipo_circuito": {
+     "default": "tug",
+     "enum": [
+      "iluminacao",
+      "tug",
+      "tue",
+      "misto",
+      "forca"
+     ],
+     "type": "string"
+    },
+    "esquema": {
+     "default": "mono",
+     "enum": [
+      "mono",
+      "bi",
+      "tri"
+     ],
+     "type": "string"
+    },
+    "metodo": {
+     "default": "B1",
+     "enum": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C",
+      "D"
+     ],
+     "type": "string"
+    },
+    "temperatura_c": {
+     "description": "Ambiente (padrão 30 °C) ou solo no método D (padrão 20 °C)",
+     "type": "number"
+    },
+    "circuitos_agrupados": {
+     "default": 1,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "comprimento_m": {
+     "minimum": 0,
+     "type": "number"
+    },
+    "fator_potencia": {
+     "default": 1.0,
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "type": "number"
+    },
+    "classe_condutor": {
+     "default": 5,
+     "enum": [
+      2,
+      5
+     ],
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "ocupacao_eletroduto",
+  "descricao": "Taxa de ocupação de eletroduto (NBR 5410 6.2.11.1.6: 53/31/40%) e menor DN que atende.",
+  "grupo": "eletrica",
+  "edita": false,
+  "esquema": {
+   "$defs": {
+    "Condutor": {
+     "properties": {
+      "secao_mm2": {
+       "type": "number"
+      },
+      "quantidade": {
+       "default": 1,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "diametro_externo_mm": {
+       "description": "padrão: cabo flexível 750 V",
+       "exclusiveMinimum": 0,
+       "type": "number"
+      }
+     },
+     "required": [
+      "secao_mm2"
+     ],
+     "type": "object"
+    }
+   },
+   "properties": {
+    "condutores": {
+     "items": {
+      "$ref": "#/$defs/Condutor"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "dn": {
+     "description": "DN do eletroduto rígido de PVC (16, 20, 25, 32, 40, 50, 60, 75, 85)",
+     "type": "integer"
+    },
+    "diametro_interno_mm": {
+     "description": "prioridade sobre dn",
+     "exclusiveMinimum": 0,
+     "type": "number"
+    }
+   },
+   "required": [
+    "condutores"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "numerar_circuitos",
+  "descricao": "Propõe a numeração de circuitos dos símbolos (atributo do bloco ou texto ao lado); também renumera circuitos.",
+  "grupo": "eletrica",
+  "edita": true,
+  "esquema": {
+   "$defs": {
+    "Atribuicao": {
+     "properties": {
+      "handles": {
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array"
+      },
+      "circuito": {
+       "maxLength": 12,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "handles",
+      "circuito"
+     ],
+     "type": "object"
+    }
+   },
+   "properties": {
+    "atribuicoes": {
+     "description": "Define o circuito destes símbolos",
+     "items": {
+      "$ref": "#/$defs/Atribuicao"
+     },
+     "type": "array"
+    },
+    "renumerar": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Troca números de circuito {antigo: novo}",
+     "type": "object"
+    },
+    "gravar_em_atributos": {
+     "description": "Copia para o atributo CIRCUITO o número achado em texto próximo",
+     "type": "boolean"
+    },
+    "tag": {
+     "description": "padrão: a de circuito do bloco",
+     "type": "string"
+    },
+    "criar_texto_se_sem_atributo": {
+     "default": true,
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  }
+ },
+ {
+  "nome": "inserir_quadro_de_cargas",
+  "descricao": "Propõe desenhar a tabela do quadro de cargas (linhas e textos) a partir de um ponto, na escala do desenho.",
+  "grupo": "eletrica",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "ponto": {
+     "description": "canto superior esquerdo",
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "type": "array"
+    },
+    "quadro": {
+     "description": "padrão: o primeiro",
+     "type": "string"
+    },
+    "altura_texto": {
+     "description": "padrão: 2,5 mm no papel a 1:50",
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "camada": {
+     "description": "Padrão: ELE-QUADRO-CARGAS",
+     "type": "string"
+    }
+   },
+   "required": [
+    "ponto"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "executar_script",
+  "descricao": "Último recurso: edição por script Python/ezdxf. Ensaia e devolve saída + diferença por tipo. Tem de ser a ÚNICA operação da proposta; chamar de novo substitui o script anterior.",
+  "grupo": "cad",
+  "edita": true,
+  "esquema": {
+   "properties": {
+    "codigo": {
+     "description": "Python sobre uma cópia do desenho. Prontos: doc, msp, ezdxf, math, Vec2, Vec3, entidades(handles), selecao. Ex.: msp.query('INSERT[name==\"TUG\"]'), e.dxf.layer, msp.add_line(a, b), msp.delete_entity(e); print() devolve dados. Use f-string (sem .format). Sem arquivos, rede nem import fora de math/re/itertools/collections/json/statistics/ezdxf.",
+     "type": "string"
+    },
+    "descricao": {
+     "description": "o que muda, em português",
+     "type": "string"
+    },
+    "selecao": {
+     "description": "opcional: S1... (chega ao script como `selecao`)",
+     "type": "string"
+    }
+   },
+   "required": [
+    "codigo",
+    "descricao"
+   ],
+   "type": "object"
+  }
+ },
+ {
+  "nome": "consultar_com_script",
+  "descricao": "Script Python/ezdxf só de leitura (contas, contagens, levantamentos); devolve o print. Nada vira proposta.",
+  "grupo": "cad",
+  "edita": false,
+  "esquema": {
+   "properties": {
+    "codigo": {
+     "description": "Python sobre uma cópia do desenho. Prontos: doc, msp, ezdxf, math, Vec2, Vec3, entidades(handles), selecao. Ex.: msp.query('INSERT[name==\"TUG\"]'), e.dxf.layer, msp.add_line(a, b), msp.delete_entity(e); print() devolve dados. Use f-string (sem .format). Sem arquivos, rede nem import fora de math/re/itertools/collections/json/statistics/ezdxf.",
+     "type": "string"
+    },
+    "selecao": {
+     "description": "opcional: S1... (chega ao script como `selecao`)",
+     "type": "string"
+    }
+   },
+   "required": [
+    "codigo"
+   ],
+   "type": "object"
+  }
+ }
+]
