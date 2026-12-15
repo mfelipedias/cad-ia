@@ -9,7 +9,8 @@ chamada extra ao modelo) e com teto de tamanho em tudo:
   proposta e versão);
 - `anteriores`: os conjuntos (handles) do ÚLTIMO pedido, nomeados ANT (o que ele tocou/achou) e ANT1.. (uma
   marcação cada), válidos enquanto a versão do desenho for a mesma (ou a que a própria proposta gerou);
-- `pendente`: a pergunta que a IA deixou aberta, as opções que citou, as marcações e os conjuntos daquele pedido.
+- `pendente`: a pergunta que a IA deixou aberta, as opções que citou, as marcações e os conjuntos daquele pedido,
+  quantas perguntas a tarefa já teve (`n_perguntas`) e o pedido original dela (`texto_tarefa`).
 
 Este módulo só guarda e valida dados (sem depender da camada de IA); a leitura para o contexto e a regra de
 quando uma pergunta foi respondida ficam em `cad_ia.ia.memoria`. A escrita é atômica (`gravar_json`) e sob a
@@ -167,6 +168,8 @@ def registrar_pedido(
     fatos: list[str] | None = None,
     fatos_indice: list[str] | None = None,
     limpar_pendente: bool = True,
+    perguntas: int = 1,
+    texto_tarefa: str | None = None,
 ) -> dict:
     """Fim de um pedido concluído: entra nos últimos pedidos, vira o `anteriores` e abre ou fecha a pergunta pendente."""
     conj = conjuntos_para_gravar(conjuntos)
@@ -192,6 +195,8 @@ def registrar_pedido(
                 "pedido_id": pedido_id, "texto": _cortar(texto, MAX_TEXTO), "pergunta": _cortar(pergunta, MAX_PERGUNTA),
                 "opcoes": [_cortar(o, MAX_OPCAO) for o in opcoes[:MAX_OPCOES]], "marcacoes": marcs, "conjuntos": conj,
                 "rotulos": {k: _cortar(v, 60) for k, v in rotulos.items() if k in conj}, "versao": versao_base, "em": _agora(),
+                # a tarefa em andamento: quantas perguntas a IA já fez e o pedido original (a continuação mantém o alvo dele)
+                "n_perguntas": max(1, int(perguntas)), "texto_tarefa": _cortar(texto_tarefa or texto, MAX_TEXTO),
             }
         elif limpar_pendente:
             s["pendente"] = None

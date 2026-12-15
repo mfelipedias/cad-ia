@@ -61,7 +61,12 @@ def _importar(amostra: Path, tmp_path, monkeypatch):
 
     if hasattr(documento, "limpar_cache"):
         documento.limpar_cache()
-    return importar_projeto(amostra, amostra.name, nome="Apartamento sintético")
+    projeto = importar_projeto(amostra, amostra.name, nome="Apartamento sintético")
+    if os.environ.get("CAD_IA_BANCO_MAPA", "1") != "0":  # como em produção: todo projeto tem o mapa determinístico (sem IA)
+        from cad_ia.mapa_projeto import servico as mapa
+
+        mapa.iniciar(projeto.id, so_deterministico=True)
+    return projeto
 
 
 @pytest.fixture

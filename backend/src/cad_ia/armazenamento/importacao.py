@@ -47,6 +47,16 @@ def _indexar_semantico(documento) -> None:
         log.warning("índice semântico: não consegui agendar o cálculo", exc_info=True)
 
 
+def _mapear(documento) -> None:
+    """Mapa do projeto (zonas e significado) em segundo plano, depois do índice; nunca derruba a importação."""
+    try:
+        from cad_ia.mapa_projeto.servico import agendar_na_importacao
+
+        agendar_na_importacao(documento)
+    except Exception:  # noqa: BLE001
+        log.warning("mapa do projeto: não consegui agendar a leitura", exc_info=True)
+
+
 def importar_projeto(origem: Path, nome_arquivo: str, nome: str | None = None, mover: bool = False) -> Projeto:
     """Cria o projeto a partir de `origem` (DWG ou DXF).
 
@@ -125,6 +135,7 @@ def importar_projeto(origem: Path, nome_arquivo: str, nome: str | None = None, m
         salvar_projeto(projeto)
         registrar_documento(documento)
         _indexar_semantico(documento)
+        _mapear(documento)
         return projeto
     except BaseException:
         shutil.rmtree(d, ignore_errors=True)

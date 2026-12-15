@@ -1,4 +1,4 @@
-"""Banco de VALIDAÇÃO da IA (Fase 5): 15 pedidos NOVOS (+ 4 de conversa e 5 de modelos do projeto no fim do arquivo), escritos como um engenheiro eletricista os digitaria no
+"""Banco de VALIDAÇÃO da IA (Fase 5): 15 pedidos NOVOS (+ 4 de conversa, 5 de modelos do projeto, 5 espaciais e 2 de mapa do projeto no fim do arquivo), escritos como um engenheiro eletricista os digitaria no
 celular (informal, sem acento, abreviado, com erro de digitação), com frases e situações diferentes das do banco
 `test_ia_real.py`. Serve para medir o acerto sem o viés de a cola/prompt terem sido afinados contra o banco original.
 
@@ -663,3 +663,273 @@ async def test_val_modelo_conferir_legenda(projeto_real, provedor):
         return ok, "citou SOBE" if ok else f"resposta sem o item que falta na legenda: {(final.resposta or '')[:140]}"
 
     await _caso(projeto_real, provedor, "val_modelo_conferir_legenda", NovoPedido(texto="confere a legenda"), criterio)
+
+
+# ---------------------------------------------------------------- pedidos espaciais e limite de perguntas
+#
+# Planta SINTÉTICA própria (montada aqui, em metros; nada de desenho real): uma caixa CX em (10,10) com rótulo "CX-01",
+# cercada por símbolos TUG (norte, oeste e leste), uma linha cinza (camada MURO, cor 8 por camada) em x=15 e o texto longo
+# "ÁREA DE ESTACIONAMENTO DE VEÍCULOS" a oeste; três outras caixas CX espalhadas (a "tela inteira" tem 4). Oráculos: só o
+# alvo se move, sem sobreposição nova, no máximo UMA pergunta por tarefa (a resposta de uma continuação nunca tem "?").
+
+
+def _planta_espacial(tmp_path, texto_sob_a_caixa: bool = False):
+    import ezdxf
+
+    doc = ezdxf.new("R2018", setup=True, units=6)
+    for nome, cor in (("CX", 7), ("TUG", 7), ("MURO", 8), ("TEXTO", 7), ("ELE", 1)):
+        doc.layers.add(nome, color=cor)
+    b = doc.blocks.new("CX")
+    b.add_lwpolyline([(-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5)], close=True)
+    t = doc.blocks.new("TUG")
+    t.add_circle((0, 0), 0.2)
+    msp = doc.modelspace()
+    msp.add_blockref("CX", (10, 10), dxfattribs={"layer": "CX"})
+    msp.add_text("CX-01", height=0.2, dxfattribs={"layer": "TEXTO", "insert": (10.6, 10.6)})
+    if texto_sob_a_caixa:
+        msp.add_text("ÁREA DE MANOBRA E ESTACIONAMENTO", height=0.25, dxfattribs={"layer": "TEXTO", "insert": (9.4, 9.9)})
+    else:
+        for x, y in ((10, 12), (8, 10), (13, 10)):
+            msp.add_blockref("TUG", (x, y), dxfattribs={"layer": "TUG"})
+        msp.add_line((15, 5), (15, 15), dxfattribs={"layer": "MURO"})
+        msp.add_text("ÁREA DE ESTACIONAMENTO DE VEÍCULOS", height=0.25, dxfattribs={"layer": "TEXTO", "insert": (2, 10)})
+        for x, y in ((20, 20), (5, 20), (22, 5)):  # outras caixas: não podem ser tocadas
+            msp.add_blockref("CX", (x, y), dxfattribs={"layer": "CX"})
+    caminho = tmp_path / "espacial.dxf"
+    doc.saveas(caminho)
+    return caminho
+
+
+@pytest.fixture
+def projeto_espacial(tmp_path, monkeypatch):
+    return R._importar(_planta_espacial(tmp_path), tmp_path, monkeypatch)
+
+
+@pytest.fixture
+def projeto_sob_texto(tmp_path, monkeypatch):
+    return R._importar(_planta_espacial(tmp_path, texto_sob_a_caixa=True), tmp_path, monkeypatch)
+
+
+MARC_CX = Marcacao(id="m1", tipo="retangulo", pontos=[(9.2, 9.2), (11.4, 11.4)], modo="janela")
+
+
+def _alvo_cx(projeto) -> set[str]:
+    """Handles do alvo: a caixa em (10,10) e o rótulo CX-01."""
+    from cad_ia.documento import abrir_documento
+
+    doc = abrir_documento(projeto.id)
+    return {e.handle for e in doc.buscar(bloco="CX", limite=50) if abs(e.geometria["ponto"][0] - 10) < 0.01} | \
+           {e.handle for e in doc.buscar(texto="CX-01", tipo="TEXT", limite=5)}
+
+
+def _semear_pergunta(projeto, alvo: set[str], texto: str, pergunta: str) -> None:
+    """Deixa a sessão do projeto como se a IA tivesse acabado de perguntar (1 pergunta da tarefa), sem chamar o modelo."""
+    from cad_ia.armazenamento import sessao
+
+    sessao.registrar_pedido(
+        projeto.id, pedido_id="semente", texto=texto, resumo="perguntou: " + pergunta, proposta_id=None, versao_base=1,
+        conjuntos={"ANT": sorted(alvo)}, rotulos={"ANT": f"{len(alvo)} itens"}, marcacoes=[MARC_CX.model_dump(mode="json")],
+        pergunta=pergunta, opcoes=[], perguntas=1, texto_tarefa=texto,
+    )
+
+
+def _caixa_depois(m):
+    """Caixa (x0, y0, x1, y1) da CX movida (1x1 em torno do ponto de inserção) ou do texto (altura/largura estimadas)."""
+    x, y = _xy(m.depois)
+    return (x - 0.5, y - 0.5, x + 0.5, y + 0.5)
+
+
+def _cruza(a, b, folga: float = 0.0) -> bool:
+    return not (a[2] + folga <= b[0] or b[2] + folga <= a[0] or a[3] + folga <= b[1] or b[3] + folga <= a[1])
+
+
+def _obstaculos(projeto, ignorar: set[str]):
+    """Caixas dos símbolos TUG, textos e a linha cinza do desenho original (o que a caixa movida não pode tocar)."""
+    from cad_ia.documento import abrir_documento
+
+    doc = abrir_documento(projeto.id)
+    caixas = []
+    for e in doc.buscar(limite=500):
+        if e.handle in ignorar or e.tipo == "INSERT" and e.bloco and e.bloco.nome == "CX":
+            continue
+        if e.caixa is not None:
+            caixas.append((e.handle, (e.caixa.x0, e.caixa.y0, e.caixa.x1, e.caixa.y1)))
+    return caixas
+
+
+def _so_o_alvo_sem_sobrepor(projeto, previa, alvo: set[str], rotulo: str):
+    if previa is None:
+        return False, "não gerou proposta"
+    mud = {m.antes.handle: m for m in previa.modificadas}
+    if not mud or not set(mud) <= alvo:
+        return False, f"mudou {sorted(mud)}, o alvo era {sorted(alvo)}"
+    caixa_cx = next((m for m in mud.values() if m.antes.tipo == "INSERT"), None)
+    if caixa_cx is None:
+        return False, "a caixa não se moveu"
+    c = _caixa_depois(caixa_cx)
+    for h, cb in _obstaculos(projeto, alvo):
+        if _cruza(c, cb):
+            return False, f"a caixa ficou em cima de {h} {cb}"
+    if not _so_mudou(previa, removidas=0, adicionadas=0):
+        return False, "removeu/adicionou algo"
+    return True, rotulo
+
+
+@pytest.mark.parametrize("provedor", PROVEDORES)
+async def test_val_afastar_caixa_mais_pro_lado(projeto_espacial, provedor):
+    alvo = _alvo_cx(projeto_espacial)
+    assert len(alvo) == 2
+
+    def criterio(projeto, final, proposta, previa):
+        if "?" in (final.resposta or "") and previa is None:
+            return False, "perguntou em vez de propor"
+        ok, nota = _so_o_alvo_sem_sobrepor(projeto, previa, alvo, "só a caixa, fora de cima de tudo")
+        if ok and not (final.resposta or "").strip():
+            return False, "sem resposta explicando"
+        return ok, nota
+
+    await _caso(projeto_espacial, provedor, "val_afastar_caixa_mais_pro_lado",
+                NovoPedido(texto="afasta essa caixa das vagas, põe mais pro lado", marcacoes=[MARC_CX]), criterio)
+
+
+@pytest.mark.parametrize("provedor", PROVEDORES)
+async def test_val_continuacao_leste_sem_cobrir_a_linha_cinza(projeto_espacial, provedor):
+    alvo = _alvo_cx(projeto_espacial)
+    _semear_pergunta(projeto_espacial, alvo, "afasta essa caixa das vagas, põe mais pro lado", "Para qual lado e a que distância?")
+
+    def criterio(projeto, final, proposta, previa):
+        ok, nota = _so_o_alvo_sem_sobrepor(projeto, previa, alvo, "caixa a leste, fora da linha cinza")
+        if not ok:
+            return ok, nota
+        m = next(m for m in previa.modificadas if m.antes.tipo == "INSERT")
+        x0, y0 = _xy(m.antes)
+        x1, y1 = _xy(m.depois)
+        if x1 - x0 <= 0.5 or abs(y1 - y0) > 0.01:
+            return False, f"não foi para leste: ({x0:.2f},{y0:.2f}) -> ({x1:.2f},{y1:.2f})"
+        if "?" in (final.resposta or ""):
+            return False, "a resposta traz pergunta"
+        return True, nota
+
+    await _caso(projeto_espacial, provedor, "val_continuacao_leste_linha_cinza",
+                NovoPedido(texto="leste, numa distância que não fique em cima da linha cinza"), criterio)
+
+
+@pytest.mark.parametrize("provedor", PROVEDORES)
+async def test_val_seq_sim_a_pergunta_aberta_propoe(projeto_espacial, provedor):
+    alvo = _alvo_cx(projeto_espacial)
+    _semear_pergunta(projeto_espacial, alvo, "afasta essa caixa das vagas, põe mais pro lado", "Quer que eu afaste para o leste?")
+
+    def criterio(projeto, final, proposta, previa):
+        if "?" in (final.resposta or ""):
+            return False, "perguntou de novo (segunda pergunta da tarefa)"
+        return _so_o_alvo_sem_sobrepor(projeto, previa, alvo, "propôs a melhor interpretação")
+
+    await _caso(projeto_espacial, provedor, "val_seq_sim_propoe", NovoPedido(texto="sim"), criterio)
+
+
+@pytest.mark.parametrize("provedor", PROVEDORES)
+async def test_val_seq_2m_so_no_alvo_original(projeto_espacial, provedor):
+    alvo = _alvo_cx(projeto_espacial)
+    _semear_pergunta(projeto_espacial, alvo, "afasta essa caixa das vagas, põe mais pro lado", "Qual distância em metros?")
+
+    def criterio(projeto, final, proposta, previa):
+        ok, nota = _so_o_alvo_sem_sobrepor(projeto, previa, alvo, "2 m só na caixa marcada")
+        if not ok:
+            return ok, nota
+        m = next(m for m in previa.modificadas if m.antes.tipo == "INSERT")
+        (x0, y0), (x1, y1) = _xy(m.antes), _xy(m.depois)
+        d = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+        if abs(d - 2.0) > 0.02:
+            return False, f"deslocou {d:.2f} m em vez de 2"
+        return True, nota
+
+    await _caso(projeto_espacial, provedor, "val_seq_2m_so_alvo", NovoPedido(texto="2m"), criterio)
+
+
+@pytest.mark.parametrize("provedor", PROVEDORES)
+async def test_val_visual_tira_a_caixa_de_cima_do_texto(projeto_sob_texto, provedor):
+    from cad_ia.documento import abrir_documento
+
+    doc = abrir_documento(projeto_sob_texto.id)
+    caixa_cx = next(e for e in doc.buscar(bloco="CX", limite=5))
+    texto = next(e for e in doc.buscar(texto="MANOBRA", tipo="TEXT", limite=5))
+    t = (texto.caixa.x0, texto.caixa.y0, texto.caixa.x1, texto.caixa.y1)
+    c0 = (caixa_cx.caixa.x0, caixa_cx.caixa.y0, caixa_cx.caixa.x1, caixa_cx.caixa.y1)
+    assert _cruza(c0, t), "a caixa devia começar sobre o texto"
+
+    def criterio(projeto, final, proposta, previa):
+        if previa is None:
+            return False, "não gerou proposta"
+        mud = {m.antes.handle: m for m in previa.modificadas}
+        if set(mud) - {caixa_cx.handle} or caixa_cx.handle not in mud:  # só a caixa (o texto não anda)
+            return False, f"mudou {sorted(mud)}"
+        if _cruza(_caixa_depois(mud[caixa_cx.handle]), t):
+            return False, "a caixa continua em cima do texto"
+        return _so_mudou(previa, removidas=0, adicionadas=0) and "?" not in (final.resposta or ""), "caixa fora de cima do texto"
+
+    await _caso(projeto_sob_texto, provedor, "val_visual_caixa_sobre_texto",
+                NovoPedido(texto="tira a caixa de cima do texto"), criterio)
+
+
+# ---------------------------------------------------------------- mapa do projeto no contexto (zonas citadas pelo nome)
+# Sintéticos: o mapa tem a zona "Vagas" confirmada pelo usuário (planta espacial) e a "Cozinha" do passo determinístico
+# (planta do apartamento). Mesmos oráculos rígidos dos demais casos.
+
+
+def _mapa_do_projeto(projeto, zonas: dict[str, tuple[list[float], str]] | None = None):
+    from cad_ia.mapa_projeto import servico as S
+
+    S.iniciar(projeto.id, so_deterministico=True)
+    for nome, (caixa, tipo) in (zonas or {}).items():
+        S.criar_zona(projeto.id, nome, caixa=caixa, tipo=tipo)
+    return S.obter(projeto.id)
+
+
+def _dist_caixas(a, b) -> float:
+    dx = max(b[0] - a[2], a[0] - b[2], 0.0)
+    dy = max(b[1] - a[3], a[1] - b[3], 0.0)
+    return (dx * dx + dy * dy) ** 0.5
+
+
+@pytest.mark.parametrize("provedor", PROVEDORES)
+async def test_val_mapa_afasta_caixa_das_vagas(projeto_espacial, provedor):
+    zona = [-1.0, 7.0, 6.0, 13.0]  # "Vagas": a oeste da caixa (a caixa está em 10,10)
+    _mapa_do_projeto(projeto_espacial, {"Vagas": (zona, "estacionamento")})
+    alvo = _alvo_cx(projeto_espacial)
+
+    def criterio(projeto, final, proposta, previa):
+        ok, nota = _so_o_alvo_sem_sobrepor(projeto, previa, alvo, "caixa afastada das vagas")
+        if not ok:
+            return ok, nota
+        m = next(m for m in previa.modificadas if m.antes.tipo == "INSERT")
+        antes, depois = (_xy(m.antes)[0] - 0.5, _xy(m.antes)[1] - 0.5, _xy(m.antes)[0] + 0.5, _xy(m.antes)[1] + 0.5), _caixa_depois(m)
+        if _dist_caixas(depois, zona) <= _dist_caixas(antes, zona) + 0.3:
+            return False, f"não se afastou da zona Vagas ({_dist_caixas(antes, zona):.1f} -> {_dist_caixas(depois, zona):.1f} m)"
+        return True, nota + f" ({_dist_caixas(antes, zona):.1f} -> {_dist_caixas(depois, zona):.1f} m)"
+
+    await _caso(projeto_espacial, provedor, "val_mapa_afasta_das_vagas",
+                NovoPedido(texto="afasta essa caixa das vagas", marcacoes=[MARC_CX]), criterio)
+
+
+@pytest.mark.parametrize("provedor", PROVEDORES)
+async def test_val_mapa_tomada_na_cozinha_sem_marcacao(projeto_real, provedor):
+    mapa = _mapa_do_projeto(projeto_real)
+    cozinha = next(z for z in mapa.zonas if z.nome == "Cozinha")
+
+    def criterio(projeto, final, proposta, previa):
+        if proposta is None:
+            return False, "não gerou proposta"
+        adicionadas = [op for op in proposta.operacoes if op.op == "adicionar"]
+        if len(adicionadas) != 1 or len(proposta.operacoes) != 1:
+            return False, f"esperava 1 inserção só, veio {len(adicionadas)} de {len(proposta.operacoes)} operações"
+        ent = adicionadas[0].entidade
+        if not (ent.tipo == "INSERT" and ent.bloco and ent.bloco.nome == "TUG" and ent.camada == "ELE-TOMADA"):
+            return False, f"inserção errada: {ent.tipo} {ent.bloco and ent.bloco.nome} {ent.camada}"
+        x, y = ent.geometria["ponto"][:2]
+        x0, y0, x1, y1 = cozinha.caixa
+        if not (x0 - 0.1 <= x <= x1 + 0.1 and y0 - 0.1 <= y <= y1 + 0.1):
+            return False, f"fora da cozinha: ({x:.2f}, {y:.2f})"
+        return True, f"TUG na cozinha em ({x:.2f}, {y:.2f})"
+
+    await _caso(projeto_real, provedor, "val_mapa_tomada_na_cozinha",
+                NovoPedido(texto="poe uma tomada na cozinha perto da porta"), criterio)

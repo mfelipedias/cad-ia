@@ -12,6 +12,9 @@ from ezdxf.enums import TextEntityAlignment
 
 # o índice semântico calcula na hora nos testes (em produção vai para uma thread)
 os.environ.setdefault("CAD_IA_INDICE_SEGUNDO_PLANO", "0")
+# o mapa do projeto não dispara a leitura com IA ao importar nos testes (os testes dele ligam na mão)
+os.environ.setdefault("CAD_IA_MAPA_AUTO", "0")
+os.environ.setdefault("CAD_IA_MAPA_SEGUNDO_PLANO", "0")
 
 
 def _definir_blocos(doc) -> None:

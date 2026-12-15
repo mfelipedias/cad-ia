@@ -484,12 +484,13 @@ class EntradaCombinar(Entrada):
     excluir_camadas: list[str] | None = None
     bloco: str | None = Field(None, description="filtro: só inserções deste bloco (* e ?)")
     texto: str | None = Field(None, description="filtro: contém este texto/atributo (* e ?)")
+    cor: int | str | list[int | str] | None = Field(None, description="filtro: cor efetiva (ACI 8, ou 'cinza', 'vermelho'...)")
 
 
 @ferramenta(
     "combinar_selecao",
     "Opera sobre conjuntos sem handles: (base + uniao) ∩ intersecao − menos, depois filtra por tipos, "
-    "camadas, bloco ou texto. Devolve um conjunto novo + resumo.",
+    "camadas, bloco, texto ou cor. Devolve um conjunto novo + resumo.",
 )
 def combinar_selecao(ctx: Contexto, entrada: EntradaCombinar) -> dict:
     from cad_ia.documento.selecao import ErroSelecao, filtrar_handles, resumo_selecao
@@ -508,7 +509,7 @@ def combinar_selecao(ctx: Contexto, entrada: EntradaCombinar) -> dict:
     try:
         hs = filtrar_handles(
             doc, hs, tipos=entrada.tipos, camadas=entrada.camadas, excluir_tipos=entrada.excluir_tipos,
-            excluir_camadas=entrada.excluir_camadas, bloco=entrada.bloco, texto=entrada.texto,
+            excluir_camadas=entrada.excluir_camadas, bloco=entrada.bloco, texto=entrada.texto, cor=entrada.cor,
         )
     except ErroSelecao as e:
         raise ErroFerramenta(str(e)) from None

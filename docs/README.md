@@ -10,6 +10,7 @@
 | [`ia.md`](ia.md) | a camada de IA: níveis, plano, agente, sessão, sandbox e medições |
 | [`indice.md`](indice.md) | índice semântico do desenho (folhas, grupos, referências) |
 | [`modelos-projeto.md`](modelos-projeto.md) | modelos do projeto, biblioteca de símbolos e legenda |
+| [`mapa-projeto.md`](mapa-projeto.md) | mapa do projeto: o significado das áreas (zonas), referências nomeadas e convenções, lido uma vez com IA e editável |
 | [`eletrica.md`](eletrica.md) | quantitativo, quadro de cargas e verificações NBR 5410 |
 | [`fidelidade.md`](fidelidade.md) | auditoria de conversão DWG ⇄ DXF e comparação das rotas |
 | [`mcp.md`](mcp.md) | servidor MCP |

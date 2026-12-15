@@ -23,6 +23,7 @@ interface ProjetoMock {
   layouts?: LayoutMock[];
   tabelas?: TabelasMock;
   modelos?: { feitos: J[]; sugeridos: J[]; ativos: Record<string, string> };
+  mapa?: { mapa: J; lendo: number };
 }
 
 const projetos = new Map<string, ProjetoMock>();
@@ -442,6 +443,90 @@ async function rotearModelos(pm: ProjetoMock, resto: string, m: string, req: Inc
   return false;
 }
 
+// ------------------------------------------------------------------ mapa do projeto
+
+function semearMapa(pm: ProjetoMock): { mapa: J; lendo: number } {
+  const e = pm.projeto.extensao ?? { x0: 0, y0: 0, x1: 100, y1: 60 };
+  const w = e.x1 - e.x0, h = e.y1 - e.y0;
+  const caixa = (a: number, b: number, c: number, d: number) => [e.x0 + w * a, e.y0 + h * b, e.x0 + w * c, e.y0 + h * d].map((v) => +v.toFixed(3));
+  const z = (n: number, nome: string, tipo: string, cx: number[], extra: J = {}) => ({
+    id: `Z${n}`, nome, tipo, caixa: cx, poligono: null, descricao: "", origem: "deterministica", confirmada: false, confianca: 0.7,
+    aproximada: false, verificar: false, nome_original: null, ...extra,
+  });
+  return {
+    lendo: 0,
+    mapa: {
+      versao_origem: pm.projeto.versao_atual, versao_validada: pm.projeto.versao_atual, estado: "so_deterministico", motivo: "leitura com IA ainda não feita",
+      progresso: { feito: 0, total: 0 }, gerado_em: null, atualizado_em: agora(), unidade: "m", fator_m: 1,
+      zonas: [
+        z(1, "Sala / Jantar", "ambiente", caixa(0.05, 0.05, 0.5, 0.5)),
+        z(2, "Cozinha", "ambiente", caixa(0.5, 0.05, 0.95, 0.4), { aproximada: true, descricao: "contorno estimado pela vizinhança dos rótulos" }),
+        z(3, "Quadro de cargas", "tabela/legenda/carimbo", caixa(0.55, 0.5, 0.95, 0.95), { verificar: true }),
+      ],
+      referencias: [{ id: "R1", nome: "parede", criterio: { camadas: ["ARQ-PAREDE"], cor: null, tipo_linha: null, tipos: [], caixa: null }, descricao: "camada(s) ARQ-PAREDE", origem: "deterministica", confirmada: false, verificar: false, n: 25, caixa: caixa(0, 0, 1, 1), comprimento_m: 120.5 }],
+      convencoes: [{ id: "C1", texto: "cor cinza (ACI 8): ARQ-PAREDE (parede)", origem: "deterministica", confirmada: false }],
+      uso: { provedor: "", idas: 0, tokens_entrada: 0, tokens_saida: 0, segundos: 0, imagens: 0, ladrilhos_ignorados: 0 }, avisos: [],
+    },
+  };
+}
+
+async function rotearMapa(pm: ProjetoMock, resto: string, m: string, req: IncomingMessage, res: ServerResponse): Promise<boolean> {
+  const st = (pm.mapa ??= semearMapa(pm));
+  const corpo = async (): Promise<J> => { try { return JSON.parse((await lerCorpo(req)).toString("utf8") || "{}"); } catch { return {}; } };
+  const mp = st.mapa;
+  const estado = () => {
+    if (st.lendo) {  // simula uma leitura de 3 regiões, uma a cada consulta
+      st.lendo += 1;
+      mp.progresso = { feito: Math.min(st.lendo - 1, 3), total: 3 };
+      if (st.lendo > 4) {
+        st.lendo = 0; mp.estado = "pronto"; mp.motivo = ""; mp.gerado_em = agora(); mp.progresso = { feito: 0, total: 0 };
+        mp.uso = { provedor: "local", idas: 3, tokens_entrada: 3000, tokens_saida: 1500, segundos: 42, imagens: 3, ladrilhos_ignorados: 0 };
+      }
+    }
+    return { mapa: mp, em_execucao: !!st.lendo, versao_atual: pm.projeto.versao_atual, defasado: false };
+  };
+  if (resto === "/mapa" && m === "GET") return json(res, estado()), true;
+  if (resto === "/mapa/gerar" && m === "POST") {
+    const c = await corpo();
+    if (!c.so_deterministico) { st.lendo = 1; mp.estado = "gerando"; mp.motivo = ""; mp.progresso = { feito: 0, total: 3 }; }
+    return json(res, estado()), true;
+  }
+  if (resto === "/mapa/cancelar" && m === "POST") { st.lendo = 0; mp.estado = "cancelado"; mp.motivo = "leitura cancelada"; return json(res, { cancelando: true }), true; }
+  if (resto === "/mapa/zonas" && m === "POST") {
+    const c = await corpo();
+    const zn = { id: `Z${Date.now() % 100000}`, nome: c.nome, tipo: c.tipo ?? "outro", caixa: c.caixa, poligono: null, descricao: c.descricao ?? "", origem: "usuario", confirmada: true, confianca: 1, aproximada: false, verificar: false, nome_original: null };
+    mp.zonas.push(zn);
+    return json(res, zn), true;
+  }
+  const zm = /^\/mapa\/zonas\/([^/]+)$/.exec(resto);
+  if (zm) {
+    const i = mp.zonas.findIndex((x: J) => x.id === zm[1]);
+    if (i < 0) return erro(res, 404, "zona não encontrada"), true;
+    if (m === "DELETE") { mp.zonas.splice(i, 1); return json(res, { ok: true }), true; }
+    if (m === "PUT") {
+      const c = await corpo(); const zn = mp.zonas[i];
+      const editou = ["nome", "tipo", "descricao"].some((k) => k in c && c[k] !== zn[k]);
+      Object.assign(zn, c, editou ? { origem: "usuario", confirmada: true, verificar: false } : {});
+      if (c.confirmada) zn.verificar = false;
+      return json(res, zn), true;
+    }
+  }
+  const lm = /^\/mapa\/(referencias|convencoes)(?:\/([^/]+))?$/.exec(resto);
+  if (lm) {
+    const lista: J[] = lm[1] === "referencias" ? mp.referencias : mp.convencoes;
+    if (!lm[2] && m === "POST") {
+      const c = await corpo(); const it = { id: `C${Date.now() % 100000}`, texto: c.texto, origem: "usuario", confirmada: true }; lista.push(it); return json(res, it), true;
+    }
+    const i = lista.findIndex((x) => x.id === lm[2]);
+    if (i < 0) return erro(res, 404, "item não encontrado"), true;
+    if (m === "DELETE") { lista.splice(i, 1); return json(res, { ok: true }), true; }
+    if (m === "PUT") {
+      const c = await corpo(); Object.assign(lista[i], c, ("nome" in c || "texto" in c) ? { origem: "usuario", confirmada: true } : {}); return json(res, lista[i]), true;
+    }
+  }
+  return false;
+}
+
 // ------------------------------------------------------------------ rotas
 
 async function rotear(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
@@ -514,6 +599,7 @@ async function rotear(req: IncomingMessage, res: ServerResponse): Promise<boolea
       res.end(pm.dxf);
       return true;
     }
+    if (resto === "/mapa" || resto.startsWith("/mapa/")) { if (await rotearMapa(pm, resto, m, req, res)) return true; }
     if (resto === "/modelos" || resto.startsWith("/modelos/")) { if (await rotearModelos(pm, resto, m, req, res)) return true; }
     if (resto === "/camadas") return json(res, (pm.tabelas ??= semearTabelas(pm.fixture)).camadas), true;
     if (resto === "/snap") {

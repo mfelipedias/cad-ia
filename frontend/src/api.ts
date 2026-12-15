@@ -2,6 +2,7 @@
 import type {
   AcaoDireta, Caixa, Camada, ChamadaFerramenta, DefinicaoBloco, Entidade, FerramentaInfo, Layout, NovoPedido, PontoSnap, ResultadoFerramenta, PedidoSelecao, ResultadoAcao, ResultadoSelecao, Pedido, Projeto, Proposta, Provedor,
   RegistroConversa, TipoEvento, Versao, EstadoModelos, FatorPrograma, ModeloProjeto, OcorrenciasModelo, ConferenciaLegenda,
+  EstadoMapa, ZonaMapa, ReferenciaMapa, ConvencaoMapa,
 } from "./tipos";
 
 const BASE = "/api";
@@ -118,6 +119,18 @@ export const api = {
     req<{ proposta: Proposta; avisos: string[] }>("POST", `/projetos/${id}/modelos/legenda/gerar`, { ponto }),
   urlMiniatura: (id: string, c: number[], versao?: number) =>
     `${BASE}/projetos/${id}/render.png${q({ x0: c[0], y0: c[1], x1: c[2], y1: c[3], largura: 160, versao })}`,
+  // mapa do projeto (significado: zonas, referências, convenções)
+  mapa: (id: string) => req<EstadoMapa>("GET", `/projetos/${id}/mapa`),
+  mapaGerar: (id: string, soDeterministico = false) => req<EstadoMapa>("POST", `/projetos/${id}/mapa/gerar`, { so_deterministico: soDeterministico }),
+  mapaCancelar: (id: string) => req<{ cancelando: boolean }>("POST", `/projetos/${id}/mapa/cancelar`),
+  mapaZonaCriar: (id: string, corpo: { nome: string; caixa: number[]; tipo?: string; descricao?: string }) => req<ZonaMapa>("POST", `/projetos/${id}/mapa/zonas`, corpo),
+  mapaZonaEditar: (id: string, zid: string, campos: Record<string, unknown>) => req<ZonaMapa>("PUT", `/projetos/${id}/mapa/zonas/${zid}`, campos),
+  mapaZonaExcluir: (id: string, zid: string) => req<unknown>("DELETE", `/projetos/${id}/mapa/zonas/${zid}`),
+  mapaRefEditar: (id: string, rid: string, campos: Record<string, unknown>) => req<ReferenciaMapa>("PUT", `/projetos/${id}/mapa/referencias/${rid}`, campos),
+  mapaRefExcluir: (id: string, rid: string) => req<unknown>("DELETE", `/projetos/${id}/mapa/referencias/${rid}`),
+  mapaConvCriar: (id: string, texto: string) => req<ConvencaoMapa>("POST", `/projetos/${id}/mapa/convencoes`, { texto }),
+  mapaConvEditar: (id: string, cid: string, campos: Record<string, unknown>) => req<ConvencaoMapa>("PUT", `/projetos/${id}/mapa/convencoes/${cid}`, campos),
+  mapaConvExcluir: (id: string, cid: string) => req<unknown>("DELETE", `/projetos/${id}/mapa/convencoes/${cid}`),
   // pranchas (paper space)
   layouts: (id: string) => req<Layout[]>("GET", `/projetos/${id}/layouts`),
   urlLayoutImagem: (id: string, nome: string, versao?: number, formato: "svg" | "png" = "svg") =>

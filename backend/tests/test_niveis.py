@@ -105,7 +105,9 @@ async def test_escalada_estoura_o_teto_sem_proposta_parcial(projeto):
     final = await pedir(orq_plano(prov), projeto, texto="apague só a tomada")
     assert final.status == "concluido", final.erro
     assert final.resposta.startswith("Não consegui resolver com segurança")
-    assert "Não deixei nenhuma proposta" in final.resposta and "S9" in final.resposta  # diz por que o plano falhou
+    # diz o que tentou e por que falhou, em uma frase, com UMA sugestão; sem o erro interno do programa
+    assert "tentei apagar, mas não achei o que o pedido cita" in final.resposta and "Sugestão: marque" in final.resposta
+    assert "Não deixei nenhuma proposta" in final.resposta and "S9" not in final.resposta and "ErroCad" not in final.resposta
     assert final.proposta_id is None
     assert prov.executadas == 3  # a 4ª ida já somava 40 mil tokens: a ferramenta pedida nela foi cortada
     assert final.uso["orcamento_esgotado"] is True and final.uso["nivel"] == 2 and final.uso["escalou"] is True

@@ -25,7 +25,7 @@ GRUPOS: dict[str, tuple[str, ...]] = {
     "consultar": (
         "consultar_regiao", "buscar", "obter_entidade", "objetos_na_area", "descrever_objeto", "listar_camadas",
         "listar_blocos", "listar_estilos", "pontos_notaveis", "contar", "contar_semelhantes", "medir", "ver_rascunho", "anotar",
-        "listar_modelos", "conferir_legenda",
+        "listar_modelos", "conferir_legenda", "achar_rotulo",
     ),
     "selecao": ("selecionar", "combinar_selecao"),
     "editar": (
@@ -35,12 +35,13 @@ GRUPOS: dict[str, tuple[str, ...]] = {
         "mesclar_camadas", "propriedades_camada", "apagar_camada", "renomear_bloco", "limpar_nao_usados",
         "alterar_estilo_texto", "cotar", "hachurar",
     ),
-    "geometria": ("aproximar", "alinhar", "deslocar", "distribuir", "medir_distancia", "grudar"),
+    "geometria": ("aproximar", "afastar", "alinhar", "deslocar", "distribuir", "medir_distancia", "grudar"),
     "desenhar": ("inserir_bloco", "posicionar_junto", "desenhar_linha", "desenhar_polilinha", "desenhar_circulo", "desenhar_arco", "escrever_texto",
                  "inserir_modelo", "desenhar_percurso", "gerar_legenda"),
     "script": ("executar_script", "consultar_com_script"),
     "ver": ("ver_regiao",),
 }
+ONDE_FICA: dict[str, str] = {op: g for g, ops in GRUPOS.items() for op in ops}  # operação -> ferramenta que a contém
 INTRODUCAO = {
     "consultar": "Lê o desenho (versão base). Consultas por área/busca criam um conjunto (S1...) e devolvem resumo + amostra.",
     "selecao": "Cria/combina conjuntos sem handles: S1, G12 (grupo), F2 (folha), muro (referência). Valem em `selecao`.",
@@ -48,18 +49,16 @@ INTRODUCAO = {
     "geometria": "Conta de geometria em código. Alvo: selecao/handles (omitidos); agrupar=false desliga o rótulo junto; levar_conexoes só se pedido (leva pontas de eletroduto); referência: conjunto, handle, camada ou 'y=9'.",
     "desenhar": "Cria entidades (siga o padrão do vizinho: bloco, camada, rotação). Pontos [x, y]. Modelo do tipo na ficha: inserir_modelo/desenhar_percurso, não inserir_bloco/polilinha.",
     "eletrica": "Projeto elétrico (NBR 5410): contas, quadro, verificações, numeração de circuitos.",
-    "script": "Último recurso: Python/ezdxf em sandbox. executar_script tem de ser a única operação da proposta.",
+    "script": "Python/ezdxf em sandbox: consultar_com_script (ler/contar; fica AQUI, não em consultar) e, em último recurso, executar_script (única operação da proposta).",
     "ver": "Imagem da região com o rascunho por cima (só se a checagem acusar algo ou a posição for nova).",
 }
 # dica de 1 linha só onde o nome + campos não bastam
 DICAS = {
     "mover": "dx,dy ou de→para", "copiar": "dx,dy ou de→para", "aproximar": "folga; lado=atual|oposto; modo=cada_um|rigido",
-    "alinhar": "eixo x|y|paralelo", "deslocar": "direcao perpendicular|ao_longo|afastando|aproximando",
+    "afastar": "o mínimo sem sobrepor; direcao leste|oeste|norte|sul|graus", "alinhar": "eixo x|y|paralelo", "deslocar": "direcao perpendicular|ao_longo|afastando|aproximando",
     "alterar_atributos": "atributos {TAG: valor}", "combinar_selecao": "(base+uniao)∩intersecao−menos, depois filtros",
-    "inserir_bloco": "bloco existente + atributos", "selecionar": "marcacao M1 ou x0..y1; modo janela|cruzando",
+    "selecionar": "marcacao M1 ou x0..y1; modo janela|cruzando",
     "buscar": "* e ? nos nomes; texto inclui atributos",
-    "grudar": "ponto notável mais perto", "executar_script": "ensaia e põe OpScript",
-    "desfazer_operacao": "tira a última operação do rascunho",
 }
 _OCULTOS = {"com_previa", "agrupar", "levar_conexoes"}  # em toda edição: dito uma vez na introdução
 _ALVO = {"handles", "selecao"}  # alvo de quase toda edição: dito uma vez na introdução (a linha só traz o resto)
@@ -146,7 +145,9 @@ class FerramentaConsolidada(Ferramenta):
             raise ErroFerramenta(f"informe 'operacao': {', '.join(self.operacoes)}")
         f = self.operacoes.get(str(op))
         if f is None:
-            raise ErroFerramenta(f"operação '{op}' desconhecida em {self.nome}; use: {', '.join(self.operacoes)}")
+            onde = ONDE_FICA.get(str(op))
+            dica = f"; '{op}' fica em `{onde}` (chame a ferramenta {onde} com operacao='{op}')" if onde and onde != self.nome else ""
+            raise ErroFerramenta(f"operação '{op}' desconhecida em {self.nome}{dica}; use: {', '.join(self.operacoes)}")
         try:
             return f.chamar(ctx, dados)
         except ValidationError as e:

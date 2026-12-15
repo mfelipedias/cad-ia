@@ -48,6 +48,7 @@ ROUTERS = [
     ("cad_ia.ia.api", False),  # pedidos à IA + SSE
     ("cad_ia.eletrica.api", False),  # catálogo, quantitativo, quadro de cargas
     ("cad_ia.modelos_projeto.api", False),  # modelos do projeto e legenda
+    ("cad_ia.mapa_projeto.api", False),  # mapa do projeto (significado: zonas, referências, convenções)
 ]
 
 for nome, obrigatorio in ROUTERS:

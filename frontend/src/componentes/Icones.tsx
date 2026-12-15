@@ -52,6 +52,7 @@ export const Icone = {
   polilinha: () => base([<path d="M4 18 9 8l6 7 5-10" />, <circle cx="9" cy="8" r="1.3" />, <circle cx="15" cy="15" r="1.3" />]),
   circuloCad: () => base([<circle cx="12" cy="12" r="7.5" />, <path d="M12 12h7.5" />, <circle cx="12" cy="12" r="1.2" />]),
   arco: () => base([<path d="M5 17a8 8 0 0 1 14 0" />, <circle cx="5" cy="17" r="1.4" />, <circle cx="19" cy="17" r="1.4" />]),
+  mapa: () => base([<path d="m3.5 6.5 5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z" />, <path d="M9 4.5v13M15 6.5v13" opacity="0.55" />]),
   bloco: () => base([<rect x="5" y="5" width="14" height="14" rx="1" />, <path d="M5 12h14M12 5v14" opacity="0.5" />, <circle cx="12" cy="12" r="2.2" />]),
   girar: () => base([<path d="M19 12a7 7 0 1 1-2.1-5" />, <path d="M18 3.5V7.5h-4" />, <circle cx="12" cy="12" r="1.2" />]),
   espelhar: () => base([<path d="M12 3v18" stroke-dasharray="2 2" />, <path d="M9 7 4 17h5z" />, <path d="m15 7 5 10h-5z" opacity="0.6" />]),

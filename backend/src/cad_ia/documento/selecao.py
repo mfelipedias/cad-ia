@@ -260,6 +260,53 @@ def _casa(valor: str, padrao: str) -> bool:
     return v == p
 
 
+# nomes de cor em português -> índices ACI (cinza = 8, 9 e a escala 250-254)
+COR_NOMES: dict[str, frozenset[int]] = {
+    "vermelho": frozenset({1}), "amarelo": frozenset({2}), "verde": frozenset({3}), "ciano": frozenset({4}),
+    "azul": frozenset({5}), "magenta": frozenset({6}), "branco": frozenset({7}), "preto": frozenset({7}),
+    "cinza": frozenset({8, 9, 250, 251, 252, 253, 254}), "cinzento": frozenset({8, 9, 250, 251, 252, 253, 254}),
+    "laranja": frozenset({30, 40}), "marrom": frozenset({32, 34}),
+}
+
+
+def cores_aci(cor: Any) -> set[int]:
+    """Índices ACI de `cor`: número (8), nome ("cinza") ou lista deles. Nome desconhecido = ErroSelecao."""
+    if isinstance(cor, (list, tuple, set, frozenset)):
+        return set().union(*(cores_aci(c) for c in cor)) if cor else set()
+    if isinstance(cor, bool):
+        raise ErroSelecao("cor inválida")
+    if isinstance(cor, (int, float)):
+        return {int(cor)}
+    nome = _sem_acento(str(cor or "")).strip().lower()
+    if nome.isdigit():
+        return {int(nome)}
+    if nome in COR_NOMES:
+        return set(COR_NOMES[nome])
+    raise ErroSelecao(f"cor '{cor}' desconhecida: use o número ACI (8) ou um nome ({', '.join(sorted(set(COR_NOMES) - {'cinzento'}))})")
+
+
+def _sem_acento(t: str) -> str:
+    import unicodedata
+
+    return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
+
+
+def cor_efetiva(doc, e) -> int | None:
+    """Cor ACI que a entidade `e` (ezdxf) mostra: a dela, ou a da camada quando é ByLayer (256) ou ByBlock (0, fora de bloco).
+    None = sem cor definida (cor verdadeira RGB sem ACI ou camada sem cor)."""
+    c = e.dxf.get("color", 256)
+    if c in (0, 256):
+        try:
+            mapa = getattr(doc, "_cores_camadas", None)
+            if mapa is None:
+                mapa = {l.dxf.name.casefold(): abs(int(l.dxf.get("color", 7))) for l in doc.doc.layers}
+                doc._cores_camadas = mapa
+            return mapa.get(str(e.dxf.get("layer", "0")).casefold())
+        except Exception:  # noqa: BLE001 - núcleo falso
+            return None
+    return abs(int(c))
+
+
 def filtrar_handles(
     doc,
     handles: list[str],
@@ -269,9 +316,11 @@ def filtrar_handles(
     excluir_camadas: Iterable[str] | None = None,
     bloco: str | None = None,
     texto: str | None = None,
+    cor: Any = None,
 ) -> list[str]:
     """Filtra handles (mantém a ordem). Camada, bloco e texto aceitam * e ?; texto sem curinga é
-    'contém' (em TEXT, MTEXT, atributos e cotas)."""
+    'contém' (em TEXT, MTEXT, atributos e cotas). `cor`: número ACI, nome ("cinza") ou lista; vale a cor EFETIVA
+    (ByLayer = a da camada)."""
     from cad_ia.documento.documento import normalizar
 
     tps = {t.upper() for t in tipos} if tipos else None
@@ -281,11 +330,14 @@ def filtrar_handles(
     txt = normalizar(texto) if texto else None
     curinga = bool(txt) and any(ch in txt for ch in "*?[")
     buscaveis = doc._texto_buscavel() if txt else {}
+    cores = cores_aci(cor) if cor not in (None, "", []) else None
     saida = []
     for h in handles:
         e = doc.entidade_dxf(h)
         t = e.dxftype()
         cam = str(e.dxf.get("layer", "0"))
+        if cores is not None and cor_efetiva(doc, e) not in cores:
+            continue
         if tps and t not in tps:
             continue
         if ex_tps and t in ex_tps:

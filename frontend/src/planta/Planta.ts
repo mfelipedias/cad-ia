@@ -27,6 +27,9 @@ export interface OpcoesPlanta {
   aoCriarMarcacao?: (m: Marcacao) => void;
 }
 
+/** Zona do mapa do projeto desenhada por cima da planta (contorno e nome translúcidos). */
+export interface ZonaVisual { id: string; nome: string; caixa: number[]; destaque?: boolean }
+
 /** Comando de CAD ativo (ferramentas de edição): a caneta/mouse (e o dedo, com "dedo desenha")
  *  deixam de marcar e passam a apontar/clicar pontos. Dois dedos continuam movendo a planta. */
 export interface ComandoPlanta {
@@ -94,6 +97,7 @@ export class Planta {
   private ro: ResizeObserver;
   private modos = new Map<string, ModoSelecao>();
   private selecao: Entidade[] | null = null;
+  private zonas: ZonaVisual[] | null = null;
   private destacada: string | null = null;
   /** Marcações de pedidos já enviados: esmaecidas, sem toque, só referência visual. */
   private antigas: Marcacao[] = [];
@@ -336,6 +340,9 @@ export class Planta {
   setDestacada(id: string | null) { this.destacada = id; this.agendar(); }
 
   setSelecao(ents: Entidade[] | null) { this.selecao = ents; this.agendar(); }
+
+  /** Zonas do mapa do projeto por cima da planta (null apaga). */
+  setZonas(z: ZonaVisual[] | null) { this.zonas = z && z.length ? z : null; this.agendar(); }
   get selecaoAtual() { return this.selecao; }
 
   /** Liga/desliga a captura de deslocamento (mover/copiar). */
@@ -383,6 +390,7 @@ export class Planta {
     ctx.fillRect(0, 0, 1, 1);
     if (!this.carregada) return;
     const T = this.T, pal = PALETAS[this.tema];
+    if (this.zonas) this.desenharZonas(ctx, T);
     if (this.previa) desenharPrevia(ctx, this.previa, T, pal, this.blocos);
     if (this.selecao?.length) desenharSelecao(ctx, this.selecao, T, pal.selecao);
     if (this.antigas.length) {
@@ -414,6 +422,36 @@ export class Planta {
         ctx.setLineDash([]); ctx.fillStyle = pal.modificada; ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
     }
+  }
+
+  private desenharZonas(ctx: CanvasRenderingContext2D, T: Transformacao) {
+    const claro = this.tema === "claro";
+    ctx.save();
+    ctx.font = "600 12px system-ui, sans-serif";
+    ctx.textBaseline = "top";
+    for (const z of [...this.zonas!].sort((a, b) => +!!a.destaque - +!!b.destaque)) {
+      const a = T.tela(z.caixa[0], z.caixa[3]), b = T.tela(z.caixa[2], z.caixa[1]);
+      const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y), w = Math.abs(b.x - a.x), h = Math.abs(b.y - a.y);
+      if (x > this.W || y > this.H || x + w < 0 || y + h < 0 || (w < 3 && h < 3)) continue;
+      const cor = z.destaque ? "217,119,6" : claro ? "37,99,235" : "96,165,250";
+      ctx.fillStyle = `rgba(${cor},${z.destaque ? 0.22 : 0.08})`;
+      ctx.strokeStyle = `rgba(${cor},${z.destaque ? 0.95 : 0.6})`;
+      ctx.lineWidth = z.destaque ? 3 : 1.5;
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeRect(x, y, w, h);
+      if (w > 28 && h > 14) {
+        ctx.save();
+        ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+        const nome = z.nome;
+        const tw = ctx.measureText(nome).width;
+        ctx.fillStyle = claro ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.6)";
+        ctx.fillRect(x + 2, y + 2, Math.min(tw + 8, w - 4), 17);
+        ctx.fillStyle = `rgb(${cor})`;
+        ctx.fillText(nome, x + 6, y + 5);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
   }
 
   // ------------------------------------------------------------------ entrada

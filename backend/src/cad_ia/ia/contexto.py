@@ -9,6 +9,7 @@ from collections import Counter
 import math
 import re
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Any
 
 from cad_ia import config
@@ -500,6 +501,65 @@ _ESPACIAL = re.compile(
     re.IGNORECASE,
 )
 _MARCACOES_DE_AREA = ("retangulo", "nuvem", "livre", "circulo", "elipse")
+# linguagem espacial/visual que só se resolve conhecendo o entorno: lado, perto, entre, afastar, sobreposição, cor, nome de ambiente
+_ESPACIAL_ENTORNO = re.compile(
+    r"\b(afast\w*|long[ea]|perto|prox\w*|entre|lado|ao redor|em volta|cima d[eoa]|encima|sobrepo\w*|sobre ?pos\w*|encost\w*|colid\w*|"
+    r"linha (?:cinza|vermelh\w*|azul|verde|amarel\w*|preta|branca)|cinza|vermelh[oa]s?|azul|amarel[oa]s?|verdes?|"
+    r"estacionamento|vagas?|galp[aã]o|[aá]rea livre|espa[cç]o|livre|leste|oeste|norte|sul|direita|esquerda|frente|atr[aá]s)\b",
+    re.IGNORECASE,
+)
+
+
+def pedido_espacial(texto: str) -> bool:
+    """O pedido usa linguagem espacial/visual (lado, perto, entre, afastar, cor, ambiente)?"""
+    return bool(_ESPACIAL_ENTORNO.search(texto or ""))
+
+
+def _caixa_do_alvo(doc: Any, handles: list[str], margem_rel: float = 2.0) -> Caixa | None:
+    caixas = [c for c in (doc.caixa_de(h) for h in handles[:2000]) if c]
+    if not caixas:
+        return None
+    x0, y0 = min(c[0] for c in caixas), min(c[1] for c in caixas)
+    x1, y1 = max(c[2] for c in caixas), max(c[3] for c in caixas)
+    m = max(x1 - x0, y1 - y0, 1e-6) * margem_rel
+    return Caixa(x0=x0 - m, y0=y0 - m, x1=x1 + m, y1=y1 + m)
+
+
+LIMITE_SECAO_ENTORNO = 900
+TETO_MAPA_PREGUICOSO_S = 8.0
+
+
+def secao_entorno(nucleo: Any, projeto: Any, pedido: Any, handles: list[str], nome: str, mapa: Any = None, alvo_mapa: Any = None, doc: Any = None, ind: Any = None) -> str:
+    """"Entorno da marcação" (até ~900 caracteres): geometria local calculada em código (tamanho, primeiro obstáculo e espaço livre
+    por direção; rótulos próximos só se o mapa não os dá) + o que o mapa do projeto diz (zonas confirmadas primeiro, referências
+    nomeadas, convenções) + onde ficam as zonas/referências que o pedido cita pelo nome. Entra para pedido espacial com alvo
+    ou quando o pedido cita uma zona/referência do mapa. Vazio se nada ajuda ou o cálculo falhar (é um extra do contexto)."""
+    from cad_ia.mapa_projeto import citadas, onde_fica, recorte
+
+    espacial = bool(handles or alvo_mapa) and pedido_espacial(pedido.texto)
+    cit = citadas(mapa, pedido.texto) if mapa is not None else []
+    if not espacial and not cit:
+        return ""
+    sem_nomes = mapa is None or not mapa.zonas  # com zonas no mapa, os nomes vêm dele (sem repetir os rótulos próximos)
+    geom = ""
+    if handles and espacial:
+        try:
+            from cad_ia.ferramentas_cad.afastamento import descrever_entorno
+            from cad_ia.ferramentas_cad.registro import Contexto
+            rascunho = Proposta(id="entorno", projeto_id=projeto.id, versao_base=pedido.versao_base, criada_em=datetime.now(timezone.utc))
+            ctx = Contexto(projeto_id=projeto.id, versao_base=pedido.versao_base, rascunho=rascunho,
+                           extras={"camadas_ocultas": list(getattr(pedido, "camadas_ocultas", None) or [])})
+            geom = descrever_entorno(ctx, handles, nome, limite=LIMITE_SECAO_ENTORNO if sem_nomes else 520, com_textos=sem_nomes)
+        except Exception:  # noqa: BLE001 - o entorno é um extra
+            log.debug("entorno da marcação falhou", exc_info=True)
+    if mapa is None:
+        return geom
+    fator = getattr(mapa, "fator_m", None) or getattr(ind, "fator_m", None)
+    extras = [x for x in (onde_fica(it, alvo_mapa, fator) for it in cit) if x]
+    orcamento = LIMITE_SECAO_ENTORNO - len(geom) - sum(len(x) + 1 for x in extras) - 1
+    rec = recorte(mapa, ind, doc, alvo_mapa, limite_caracteres=max(0, orcamento)) if alvo_mapa is not None and espacial and orcamento > 80 else ""
+    saida = "\n".join(x for x in (geom, rec, *extras) if x)
+    return saida[:LIMITE_SECAO_ENTORNO]
 
 
 def precisa_imagem_inicial(
@@ -533,6 +593,8 @@ def imagem_do_plano(
     centenas de tokens, então só vai quando o pedido cria/posiciona algo novo (a vizinhança em texto
     nem sempre basta para escolher o lado da parede). Nuvem: o critério de sempre."""
     if provedor_id == "local":
+        # medido (15/12/2026): mandar a imagem (768 px) em pedido espacial SEM marcação não melhorou o Qwen local (3 de 3 falharam,
+        # escalando ao agente: ~31 mil tokens e 20-35 s); fica só o entorno em texto e a pergunta, que o modelo faz.
         return bool(_CRIAR.search(texto or "")) or ajuste
     return precisa_imagem_inicial(texto, marcacoes, preselecoes, ajuste)
 
@@ -741,6 +803,21 @@ def _secao_modelos(projeto_id: str, versao: int | None) -> str:
     return "## Modelos do projeto (confirmados; o que criar deste tipo sai igual a eles)\n" + "\n".join(linhas)
 
 
+def _mapa_do_projeto(projeto_id: str) -> Any:
+    """Mapa do projeto (None se não há ou falhar). Projeto anterior ao mapa ganha o passo determinístico aqui (rápido, sem IA,
+    com teto de tempo)."""
+    try:
+        from cad_ia.mapa_projeto import carregar_mapa
+        from cad_ia.mapa_projeto.servico import garantir_deterministico
+
+        garantir_deterministico(projeto_id, TETO_MAPA_PREGUICOSO_S)
+        m = carregar_mapa(projeto_id)
+        return m if m is not None and (m.zonas or m.referencias or m.convencoes) else None
+    except Exception:  # noqa: BLE001 - o mapa é um extra
+        log.debug("mapa do projeto indisponível", exc_info=True)
+        return None
+
+
 def montar_contexto(
     nucleo: Nucleo,
     projeto: Projeto,
@@ -807,10 +884,29 @@ def montar_contexto(
             except Exception:  # noqa: BLE001
                 log.exception("falha ao descrever a pré-seleção")
                 preselecoes = []
+    elif memoria is not None and memoria.pendente_ativa and memoria.conjuntos:
+        # continuação de uma pergunta: o alvo é o do pedido original (ANT), não "a tela inteira"
+        sec.append("## Marcações\nNenhuma marcação nova: o alvo desta tarefa é ANT (veja a Sessão); a resposta vale só para ele, não para a tela.")
+        alvo_regiao = _caixa_do_alvo(doc, next(iter(memoria.conjuntos.values())))
+        regiao = alvo_regiao or regiao
     elif ind is not None and regiao is not None:
         sec.append(_dados("## Marcações\nNenhuma marcação; o pedido vale para a região visível na tela.\n" + _regiao_do_indice(ind, doc, regiao)))
     else:
         sec.append("## Marcações\nNenhuma marcação; o pedido vale para a região visível na tela.")
+
+    if ind is not None:  # entorno do alvo (geometria só no plano) + mapa do projeto, pedido espacial ou que cita zona do mapa
+        alvo = {p.sid: list(p.handles) for p in (preselecoes or []) if p.sid}
+        nome_alvo, hs_alvo = next(iter(alvo.items()), ("", []))
+        if not hs_alvo and memoria is not None and memoria.conjuntos:
+            nome_alvo, hs_alvo = next(iter(memoria.conjuntos.items()))
+        mapa = _mapa_do_projeto(projeto.id)
+        alvo_mapa: Any = pedido.marcacoes or None
+        if alvo_mapa is None and hs_alvo:
+            cxa = _caixa_do_alvo(doc, hs_alvo, 0.0)
+            alvo_mapa = [cxa.x0, cxa.y0, cxa.x1, cxa.y1] if cxa else None
+        entorno = secao_entorno(nucleo, projeto, pedido, hs_alvo if modo_plano else [], nome_alvo, mapa, alvo_mapa, doc, ind)
+        if entorno:
+            sec.append(_dados("## Entorno da marcação\n" + entorno))
 
     if ind is not None and pedido.marcacoes and _CRIAR.search(pedido.texto or ""):
         viz = _vizinhanca_para_criar(doc, pedido.marcacoes, regiao, preselecoes, _bloco_do_pedido(pedido.texto, ind), modo_plano)

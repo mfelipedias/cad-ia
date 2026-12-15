@@ -603,6 +603,43 @@ Custo das escaladas na validação final: `val_duas_acoes` 8 idas / ~37 mil toke
 Nível 0 (0 tokens): no banco original, `apagar_isso_atalho`, `mover_distancia_tomada`, `mover_com_seta`, `copiar` (4/18); na validação, `val_subir_interruptores` e `val_empurrar_esquerda` (2/15).
 Ainda falham na validação: `val_continuacao` (0/3: o plano volta a perguntar ou muda os 3 pontos de luz), `val_conta_eletrica` (1/3 sem o valor certo), `val_interruptor_ao_lado_da_porta` e `val_duas_acoes` (1 rodada cada).
 
+## Pedidos espaciais e limite de perguntas
+
+Origem: um uso real em que a IA perguntou quatro vezes seguidas (direção, distância, "sim"...), depois moveu todas as caixas da tela
+em vez da marcada e terminou sem proposta (~55 mil tokens). Causas confirmadas e correções:
+
+- **Perguntas em cadeia.** Regra de produto: no máximo UMA pergunta por tarefa. A sessão guarda `n_perguntas` e `texto_tarefa` na
+  pergunta pendente; com pergunta pendente respondida (mesmo "sim") o contexto diz "NÃO pergunte de novo, PROPONHA e diga o que
+  assumiu em print()" e `plano.rodar_plano(sem_pergunta=True)` recusa a pergunta (1 volta ao modelo com a ordem de propor; se
+  insistir, escala). Se o agente ainda perguntar, o servidor troca pela mensagem de falha (`orquestrador.mensagem_falha`).
+- **A continuação perdia o alvo.** Uma pergunta sem marcação gravava `anteriores = None` e a resposta ("2m") ia buscar na tela
+  inteira. Agora a continuação mantém o alvo original (`ANT`, marcações, contagem), o contexto traz "ALVO DESTA TAREFA: ANT = ...
+  aplique SÓ a ele" no lugar da região da tela, e `checar_intencao` rejeita programa que toque itens fora do alvo (salvo "também",
+  "outras", "todos"...).
+- **Pedido espacial sem entorno.** Para pedido com linguagem de lugar/cor ("lado", "afastar", "linha cinza", "entre") e um alvo, o
+  plano recebe a seção "Entorno da marcação" (até 700 caracteres, em código; hoje unificada com o mapa do projeto, ver "Mapa do projeto no contexto"): textos-nome próximos, o primeiro obstáculo em cada
+  direção com camada e cor, e quanto dá para mover sem sobrepor. Imagem: ver a medição abaixo.
+- **`cad.afastar(s, de, direcao, distancia, livre_de, folga)`** (`ferramentas_cad/afastamento.py`): move o símbolo e o rótulo como um
+  bloco, o mínimo para não tocar em nada de `livre_de` (padrão: símbolos, textos e linhas, exceto as ligações do objeto e as linhas
+  que já cruzam o objeto). Sem distância anda pelo menos 2x o tamanho do símbolo (ou só o necessário para sair de cima de um
+  símbolo/texto); sem direção escolhe a de menor deslocamento ou foge de `de`; com `distancia` só confere e alerta sobreposição.
+  Numa marcação com símbolo e linhas soltas, só o símbolo e o rótulo andam. Direções em português (leste, direita, cima, graus).
+  Sem espaço dentro do alcance: erro dizendo o que bloqueia e o que tentar.
+- **Cor e rótulo.** `s.cor('cinza'|8)` filtra pela cor efetiva (ByLayer = a da camada); `cad.rotulo("GALPÃO")` devolve o texto e o menor
+  contorno fechado que o cerca, para `de=`/`livre_de=`.
+- **Agente.** Operação que existe em outra ferramenta consolidada agora diz onde fica (`consultar_com_script` está em `script`).
+- **Falha.** A resposta final é curta: o que tentou, por que não vale e UMA sugestão, sem handles nem erro interno.
+
+## Mapa do projeto no contexto
+
+O mapa do projeto (`docs/mapa-projeto.md`: zonas com nome, referências nomeadas, convenções) entra na IA de três formas.
+
+- **Seção "Entorno da marcação" unificada** (`contexto.secao_entorno`, até 900 caracteres, dentro da delimitação de dados do desenho). Geometria local calculada em código (tamanho, primeiro obstáculo e espaço livre por direção) + o `recorte` do mapa para o alvo (em que zona está, vizinhas por direção, referências nomeadas com distância, convenções) + onde ficam as zonas/referências que o pedido cita pelo nome. Zonas confirmadas pelo usuário vêm primeiro; contorno estimado é citado como "aprox."; com zonas no mapa os rótulos próximos da geometria saem (o mapa já os nomeia). Entra no pedido espacial com alvo (marcação ou alvo preservado da continuação) e também quando o pedido cita uma zona/referência pelo nome (`mapa_projeto.citadas`), mesmo sem marcação: aí diz onde a zona fica (caixa e, havendo alvo, direção e distância). Sem mapa, é o entorno de antes.
+- **`cad.zona(nome)` / `cad.ref(nome)`**: conjunto com as entidades da zona ou da referência nomeada do mapa, com `.caixa`; valem em `de=`/`livre_de=` de `cad.afastar` e `cad.aproximar`: `cad.afastar(alvo, de=cad.zona("vagas"), livre_de=cad.ref("linha cinza"))`. `cad.ref` tenta o índice e depois o mapa; sem achar, o erro lista os nomes dos dois.
+- **Custo**: a seção custa ~200 a 900 caracteres só nos pedidos espaciais/citados; prompt + cola do plano continuam em 5 488 (teto 5 500) e o prompt do agente em 4 142 (teto 4 150).
+
+Origem do mapa: o passo determinístico roda na importação e, para projetos importados antes do mapa existir, de forma preguiçosa no primeiro pedido de IA ou na primeira abertura da gaveta (teto de 8 s; em falha segue sem mapa). A leitura com IA da importação só usa o modelo local; o Claude só lê o projeto se o usuário pedir.
+
 ## Sessão por projeto (Fase 6)
 
 Código: `armazenamento/sessao.py` (arquivo, tetos, destino da proposta), `ia/memoria.py` (abre a memória do pedido, grava ao fim,

@@ -69,26 +69,28 @@ class Funcao:
 FUNCOES: list[Funcao] = [
     # conjuntos (moram no servidor; o programa só vê nome, total e itens leves)
     Funcao("sel(nome)", "conjunto pronto: 'S1' (marcação), 'S1:TUG', 'G12', 'ANT'", "conjunto"),
-    Funcao("dentro(m, modo=None)", "inteiro na marcação 'M1' (modo='cruzando': e o que cruza)", "conjunto"),
-    Funcao("grupo(id)", "grupo do índice (G12)", "conjunto"),
+    Funcao("dentro(m, modo=None)", "inteiro em 'M1' (modo='cruzando': e o que cruza)", "conjunto"),
+    Funcao("grupo(id)", "grupo do índice (G12)", "extra"),
     Funcao("folha(id)", "folha/moldura (F2)", "extra"),
-    Funcao("ref(nome)", "referência (muro, parede...)", "conjunto"),
+    Funcao("ref(nome)", "referência (muro, 'linha cinza'): índice ou mapa", "conjunto"),
+    Funcao("zona(nome)", "zona do mapa ('vagas'): conjunto com .caixa; vale em de=/livre_de=", "conjunto"),
     Funcao("buscar(texto=None, camada=None, bloco=None, tipo=None, regiao=None)", "busca (* e ?); regiao=[x0,y0,x1,y1]", "conjunto"),
     Funcao("regiao(x0, y0, x1, y1, modo='janela')", "o que está na caixa", "extra"),
-    Funcao("circuito(n)", "blocos e textos de fiação ('1-4-9 #2,5') do circuito n, no desenho todo", "conjunto"),
-    Funcao("conjunto(itens)", "de uma lista de itens: cad.conjunto([i for i in s if cond])", "conjunto"),
+    Funcao("rotulo(texto)", "texto + contorno que o cerca ('GALPÃO'): p/ de=/livre_de=", "conjunto"),
+    Funcao("circuito(n)", "blocos e fiação ('1-4-9 #2,5') do circuito n, no desenho todo", "conjunto"),
+    Funcao("conjunto(itens)", "conjunto([i for i in s if cond])", "conjunto"),
     # edição
-    Funcao("apagar(s)", "apaga o conjunto"),
-    Funcao("mover(s, dx=0, dy=0, de=None, para=None)", "move por dx/dy ou até `para` ('pra cá' = cad.ponta('M2')); `de` = ponto do item"),
-    Funcao("copiar(s, dx=0, dy=0, vezes=1)", "copia deslocando"),
+    Funcao("apagar(s)", "apaga"),
+    Funcao("mover(s, dx=0, dy=0, de=None, para=None)", "por dx/dy ou até `para` ('pra cá' = cad.ponta('M2'))"),
+    Funcao("copiar(s, dx=0, dy=0, vezes=1)", "copia"),
     Funcao("girar(s, angulo, centro=None)", "gira (graus); símbolos giram no próprio ponto"),
     Funcao("propriedades(s, camada=None, cor=None)", "troca camada/cor"),
     Funcao("atributos(s, **tags)", "muda atributos de blocos: CIRCUITO='5'"),
-    Funcao("texto(s, novo)", "troca o conteúdo dos TEXT/MTEXT"),
-    Funcao("substituir_texto(s, de, para)", "troca um trecho nos TEXT/MTEXT"),
-    Funcao("inserir_bloco(nome, ponto=None, rotacao=None, atributos=None, como=None, junto_a=None, lado=None, afastamento=None)", "insere símbolo (devolve o novo). Sem `ponto`, junto_a='M1'|porta|conjunto cola na parede mais próxima como o vizinho (ou como=); lado='esquerda'|'direita'"),
-    Funcao("inserir(modelo, ponto=None, rotacao=None, atributos=None, junto_a=None)", "insere símbolo do MODELO do projeto (nome ou tipo); atributos no formato dele; junto_a como inserir_bloco"),
-    Funcao("percurso(modelo, pontos=None, de=None, para=None, largura=None, variante=None, texto=None)", "desenha eletroduto/eletrocalha do MODELO pelo eixo (de/para: símbolo ou ponto)"),
+    Funcao("texto(s, novo)", "troca o texto"),
+    Funcao("substituir_texto(s, de, para)", "troca um trecho nos textos"),
+    Funcao("inserir_bloco(nome, ponto=None, rotacao=None, atributos=None, como=None, junto_a=None, lado=None, afastamento=None)", "insere símbolo. Sem `ponto`, junto_a='M1'|porta|conjunto cola na parede mais próxima como o vizinho (ou como=)"),
+    Funcao("inserir(modelo, ponto=None, rotacao=None, atributos=None, junto_a=None)", "insere símbolo do MODELO do projeto (nome ou tipo), atributos no formato dele"),
+    Funcao("percurso(modelo, pontos=None, de=None, para=None, largura=None, variante=None, texto=None)", "desenha eletroduto/eletrocalha do MODELO (de/para: símbolo ou ponto)"),
     Funcao("modelos()", "modelos do projeto", "extra"),
     Funcao("conferir_legenda()", "confere a legenda", "extra"),
     Funcao("gerar_legenda(ponto, titulo=None)", "cria a legenda no ponto ou no canto da marcação ('M1')", "extra"),
@@ -96,22 +98,23 @@ FUNCOES: list[Funcao] = [
     Funcao("polilinha(pontos, camada, fechada=False)", "desenha (devolve o novo)", "extra"),
     Funcao("escrever(ponto, texto, camada, altura=None, rotacao=None)", "escreve texto novo (devolve o novo)", "extra"),
     # geometria (a conta é do código)
-    Funcao("aproximar(s, de, folga=0, modo='cada_um')", "encosta cada objeto em `de` (cad.ref('muro'), 'y=9', conjunto) com folga, do lado em que está (modo='rigido': juntos)"),
-    Funcao("passar(s, de, folga=0)", "só p/ 'depois de'/'outro lado': lado oposto de `de`"),
-    Funcao("alinhar(s, eixo, de=None, modo='centro', valor=None, distancia=None)", "eixo 'x'|'y'|'paralelo'; coordenada de `de`, `valor` ou média"),
-    Funcao("deslocar(s, distancia, angulo=None, direcao=None, de=None)", "direcao: perpendicular|ao_longo|afastando|aproximando (com de=), ou angulo"),
+    Funcao("aproximar(s, de, folga=0, modo='cada_um')", "encosta cada objeto em `de` (cad.ref('muro'), 'y=9', conjunto) com folga (modo='rigido': juntos)"),
+    Funcao("passar(s, de, folga=0)", "lado oposto de `de`", "extra"),
+    Funcao("alinhar(s, eixo, de=None, modo='centro', valor=None, distancia=None)", "eixo 'x'|'y'|'paralelo'; coordenada de `de`/`valor`/média"),
+    Funcao("afastar(s, de=None, direcao=None, distancia=None, livre_de=None, folga=None)", "afasta SEM sobrepor, o mínimo p/ não tocar em livre_de (conjunto|camada|cor|'tudo'; padrão: símbolos, textos, linhas); direcao leste|oeste|norte|sul|cima|baixo|graus, ou longe de `de`"),
+    Funcao("deslocar(s, distancia, angulo=None, direcao=None, de=None)", "direcao perpendicular|ao_longo|afastando|aproximando (com de=), ou angulo"),
     Funcao("distribuir(s, ao_longo_de=None, de=None, ate=None, espacamento=None)", "espaça por igual", "extra"),
     Funcao("distancia(a, b)", "distância mínima: dict (distancia, pontos)", "extra"),
-    Funcao("grudar(ponto, raio=None)", "ponto notável mais perto: dict com `ponto`", "extra"),
-    Funcao("centro(alvo)", "ponto [x, y] no centro de 'M1' (seta: origem) ou de um conjunto/item", "consulta"),
+    Funcao("grudar(ponto, raio=None)", "ponto notável mais perto: dict com `ponto`", "interna"),
+    Funcao("centro(alvo)", "ponto [x, y] do centro de 'M1' (seta: origem) ou conjunto/item", "consulta"),
     Funcao("ponta(m=None)", "destino da seta 'M2': ponto [x, y]", "consulta"),
     Funcao("pontos_notaveis(x0, y0, x1, y1, limite=20)", "pontos notáveis na caixa", "interna"),
-    Funcao("eletrica(nome, **dados)", "quadro_de_cargas, quantitativo...", "consulta"),
-    Funcao("perguntar(texto)", "encerra com uma pergunta", "controle"),
-    Funcao("anotar(texto)", "fato do desenho p/ os próximos pedidos: cad.anotar('muro = camada MUROS')", "controle"),
+    Funcao("eletrica(nome, **dados)", "quadro_de_cargas", "consulta"),
+    Funcao("perguntar(texto)", "encerra com uma pergunta", "interna"),
+    Funcao("anotar(texto)", "fato p/ os próximos pedidos: cad.anotar('muro = camada X')", "controle"),
     # internas (usadas pelos operadores/iteração do objeto Conjunto; fora da cola)
     Funcao("_itens(s)", "", "interna"),
-    Funcao("_combinar(s, uniao=None, intersecao=None, menos=None, tipos=None, camadas=None, bloco=None, texto=None, excluir_tipos=None, excluir_camadas=None, atributo=None, circuito=None)", "", "interna"),
+    Funcao("_combinar(s, uniao=None, intersecao=None, menos=None, tipos=None, camadas=None, bloco=None, texto=None, excluir_tipos=None, excluir_camadas=None, atributo=None, circuito=None, cor=None)", "", "interna"),
 ]
 POR_NOME: dict[str, Funcao] = {f.nome: f for f in FUNCOES}
 
@@ -122,17 +125,15 @@ def nomes_para_sandbox() -> dict[str, list[str]]:
 
 
 EXEMPLOS = """\
-s = cad.sel("S1"); cad.apagar(s - s.camada("PAREDE*"))
-cad.inserir_bloco("TUG", junto_a="M1", atributos={"CIRCUITO": "3"})  # na parede da marcação
-cad.apagar(cad.sel("S1")); cad.mover(cad.sel("S2"), para=cad.ponta("M2"))  # M1 círculo = essa; M2 seta = a outra, pra cá
-cad.substituir_texto(cad.buscar(texto="*#2,5*"), "#2,5", "#4,0")
-l = cad.sel("S1").bloco("PONTO_LUZ"); cad.alinhar(l, "y", de=min(l, key=lambda i: i.ponto[0]))"""
+cad.inserir_bloco("TUG", junto_a="M1", atributos={"CIRCUITO": "3"})
+cad.apagar(cad.sel("S1")); cad.mover(cad.sel("S2"), para=cad.ponta("M2"))  # círculo = essa; seta = a outra, pra cá
+cad.afastar(cad.sel("S1"), de=cad.rotulo("VAGA"), livre_de=cad.buscar(camada="MURO*").cor("cinza"))"""
 
 
 def cola() -> str:
     """Texto da API para o prompt do modelo (gerado da tabela)."""
     linhas = [
-        "Conjuntos (s) moram no servidor: len(s), s.resumo(), for i in s (itens: handle tipo camada bloco atributos texto ponto caixa; "
+        "Conjuntos (s): len(s), s.resumo(), for i in s (itens: handle tipo camada cor bloco atributos texto ponto caixa; "
         "até 500), s | t, s & t, s - t, s.tipo('TEXT'), s.camada('ELE-*'), s.bloco('TUG'), s.texto('*2,5*') (textos e atributos), "
         "s.atributo('CIRCUITO', '6') (valor exato), s.circuito(4). Aceitam conjunto, item, handle ('1AB') ou lista. "
         "Pontos [x, y] nas unidades do desenho. print() = nota na resposta."
@@ -396,7 +397,7 @@ class ApiCad:
             return [float(v[0]), float(v[1])]
         raise ErroApi(f"{para} precisa ser [x, y] (ou um item)")
 
-    def _resposta_conj(self, nome: str, total: int, r: dict | None = None, rotulo: str | None = None) -> "_ConjResp":
+    def _resposta_conj(self, nome: str, total: int, r: dict | None = None, rotulo: str | None = None, caixa: list | None = None) -> "_ConjResp":
         base = rotulo or nome
         partes = []
         if r:
@@ -407,7 +408,74 @@ class ApiCad:
             if r.get("por_camada"):
                 partes.append("camadas " + ", ".join(f"{k} {n}" for k, n in list(r["por_camada"].items())[:3]))
         txt = f"{base}: {total} item(ns)" + (f" ({'; '.join(partes)})" if partes else "")
-        return _ConjResp({"nome": nome, "total": total, "txt": txt})
+        dados = {"nome": nome, "total": total, "txt": txt}
+        if caixa:
+            dados["caixa"] = [round(float(v), 3) for v in caixa]
+        return _ConjResp(dados)
+
+    def _do_mapa(self, nome: Any):
+        """Zona ou referência nomeada do mapa do projeto como conjunto (com `.caixa`); None se o mapa não a conhece."""
+        from cad_ia.mapa_projeto import caixa_de, carregar_mapa, handles_de, resolver
+
+        try:
+            mapa = carregar_mapa(self.ctx.projeto_id)
+        except Exception:  # noqa: BLE001
+            mapa = None
+        item = resolver(mapa, str(nome)) if mapa is not None else None
+        if item is None:
+            return None
+        hs = handles_de(self._doc(), item)
+        if not hs:
+            raise ErroApi(f"«{item.nome}» (mapa do projeto) não tem entidades no desenho; use cad.regiao(...) com a caixa {caixa_de(item)}")
+        from cad_ia.ferramentas_cad.cad import _novo_conjunto
+
+        s = _novo_conjunto(self.ctx, hs)
+        r = self._conj_existente(s)
+        r.dados["txt"] = f"{item.nome} ({s}): {len(hs)} item(ns)"
+        if caixa_de(item):
+            r.dados["caixa"] = [round(float(v), 3) for v in caixa_de(item)]
+        return r
+
+    def _nomes_disponiveis(self) -> str:
+        from cad_ia.mapa_projeto import carregar_mapa
+
+        try:
+            m = carregar_mapa(self.ctx.projeto_id)
+        except Exception:  # noqa: BLE001
+            m = None
+        partes = []
+        if m is not None:
+            if m.zonas:
+                partes.append("zonas do mapa: " + ", ".join(z.nome for z in m.zonas[:14]))
+            if m.referencias:
+                partes.append("referências do mapa: " + ", ".join(r.nome for r in m.referencias[:10]))
+        return "; ".join(partes) or "o projeto não tem mapa"
+
+    def _ids_indice(self) -> str:
+        from cad_ia.ferramentas_cad.cad import _ids_validos, _indice
+
+        try:
+            ind = _indice(self.ctx)
+            return f"do índice: {_ids_validos(ind)}"[:240] if ind is not None else ""
+        except Exception:  # noqa: BLE001
+            return ""
+
+    def _f_zona(self, nome):
+        """`cad.zona("vagas")`: o que está dentro da zona do mapa do projeto (conjunto com `.caixa`)."""
+        r = self._do_mapa(nome)
+        if r is None:
+            raise ErroApi(f"zona «{nome}» não existe; {self._nomes_disponiveis()}")
+        return r
+
+    def _f_ref(self, nome):
+        """`cad.ref("muro")`: referência do índice; se não houver, a referência nomeada do mapa ("linha cinza")."""
+        try:
+            return self._conj_existente(str(nome))
+        except ErroFerramenta:
+            r = self._do_mapa(nome)
+            if r is None:
+                raise ErroApi(f"referência «{nome}» não existe; {self._nomes_disponiveis()}; {self._ids_indice()}") from None
+            return r
 
     def _conj_existente(self, nome: str) -> "_ConjResp":
         from cad_ia.documento.selecao import resumo_selecao
@@ -444,6 +512,11 @@ class ApiCad:
         r = self._tool("selecionar", {"x0": x0, "y0": y0, "x1": x1, "y1": y1, "modo": modo})
         return self._resposta_conj(r["selecao"], r["total"], r)
 
+    def _f_rotulo(self, texto):
+        """`cad.rotulo("GALPÃO")`: textos do desenho que casam + o menor contorno fechado que cerca cada um."""
+        r = self._tool("achar_rotulo", {"texto": str(texto)})
+        return self._resposta_conj(r["conjunto"], r["total"], r, r.get("rotulo"))
+
     def _f_circuito(self, n):
         """`cad.circuito(4)`: os blocos e textos de fiação do circuito 4 em TODO o desenho (refine com .texto/.bloco/.tipo)."""
         a = self._tool("buscar", {"tipo": "INSERT", "limite": 1})["conjunto"]
@@ -455,13 +528,13 @@ class ApiCad:
         return self._conj_existente(self._alvo(itens, "conjunto"))
 
     def _f__combinar(self, s, uniao=None, intersecao=None, menos=None, tipos=None, camadas=None, bloco=None, texto=None,
-                     excluir_tipos=None, excluir_camadas=None, atributo=None, circuito=None):
+                     excluir_tipos=None, excluir_camadas=None, atributo=None, circuito=None, cor=None):
         r = self._tool("combinar_selecao", {
             "base": self._alvo(s, vazio_ok=True),
             "uniao": [self._alvo(x, vazio_ok=True) for x in uniao or []],
             "intersecao": [self._alvo(x, vazio_ok=True) for x in intersecao or []],
             "menos": [self._alvo(x, vazio_ok=True) for x in menos or []], "tipos": tipos, "camadas": camadas, "bloco": bloco, "texto": texto,
-            "excluir_tipos": excluir_tipos, "excluir_camadas": excluir_camadas,
+            "excluir_tipos": excluir_tipos, "excluir_camadas": excluir_camadas, "cor": cor,
         })
         if atributo:
             return self._filtrar_atributo(r["conjunto"], atributo)
@@ -536,6 +609,14 @@ class ApiCad:
             e = doc.entidade(h)
             g = e.geometria or {}
             d: dict[str, Any] = {"handle": e.handle, "tipo": e.tipo, "camada": e.camada}
+            try:
+                from cad_ia.documento.selecao import cor_efetiva
+
+                cor = cor_efetiva(doc, doc.entidade_dxf(h))
+                if cor is not None:
+                    d["cor"] = cor
+            except Exception:  # noqa: BLE001 - a cor é um extra do item
+                pass
             if e.bloco:
                 d["bloco"] = e.bloco.nome
                 d["atributos"] = dict(e.bloco.atributos or {})
@@ -898,6 +979,47 @@ class ApiCad:
         return self._geo("alinhar", s, {"eixo": eixo, "referencia": self._ref(de), "modo": modo, "valor": valor, "distancia": distancia},
                          f"alinhar {{alvo}} ({eixo})")
 
+    def _livre_de(self, v: Any):
+        """`livre_de`: conjunto(s), camada, 'tudo' ou uma cor (8, 'cinza': as linhas dessa cor, no desenho todo)."""
+        from cad_ia.documento.selecao import COR_NOMES, ErroSelecao, cores_aci, cor_efetiva
+        from cad_ia.ferramentas_cad.cad import _novo_conjunto
+
+        if v is None:
+            return None
+        if isinstance(v, list) and v and not any(isinstance(x, (_Conj, _Item)) for x in v):
+            return [self._livre_de(x) if not isinstance(x, str) else x for x in v]
+        if isinstance(v, list):
+            return [self._alvo(x, "livre_de", vazio_ok=True) for x in v] if all(isinstance(x, _Conj) for x in v) else [self._alvo(v, "livre_de")]
+        if isinstance(v, (_Conj, _Item)):
+            return [self._alvo(v, "livre_de", vazio_ok=True)]
+        eh_cor = isinstance(v, (int, float)) and not isinstance(v, bool)
+        if isinstance(v, str) and (v.strip().isdigit() or v.strip().lower() in COR_NOMES):
+            eh_cor = True
+        if eh_cor:
+            try:
+                cores = cores_aci(v)
+            except ErroSelecao as e:
+                raise ErroApi(str(e)) from None
+            doc = self._doc()
+            hs = [h for h, e in doc._entidades.items() if e.dxftype() in ("LINE", "LWPOLYLINE", "POLYLINE", "ARC", "CIRCLE") and cor_efetiva(doc, e) in cores]
+            if not hs:
+                raise ErroApi(f"livre_de: nenhuma linha da cor {v} no desenho")
+            return [_novo_conjunto(self.ctx, hs)]
+        if isinstance(v, str):
+            return "tudo" if v.strip().lower() == "tudo" else [v.strip()]
+        raise ErroApi("livre_de: use um conjunto, camada(s), uma cor (8, 'cinza') ou 'tudo'")
+
+    def _f_afastar(self, s, de=None, direcao=None, distancia=None, livre_de=None, folga=None):
+        dados = {"selecao": self._alvo(s, "s"), "de": self._ref(de), "direcao": direcao, "distancia": distancia,
+                 "livre_de": self._livre_de(livre_de), "folga": folga}
+        r = self._tool("afastar", dados)
+        vetor = r.get("vetor")
+        if vetor:
+            self.deslocamentos.append(("afastar", float(vetor[0]), float(vetor[1])))
+        frase = str(r.get("frase") or "afastar")
+        self.partes.append(frase)
+        return frase + (f" [limite: {r['limitou']}]" if r.get("limitou") else "")
+
     def _f_deslocar(self, s, distancia, angulo=None, direcao=None, de=None):
         if direcao is None and de is None and angulo is not None:
             import math
@@ -1028,4 +1150,3 @@ def _alias(nome_param: str):
 
 ApiCad._f_grupo = _alias("id")  # type: ignore[attr-defined]
 ApiCad._f_folha = _alias("id")  # type: ignore[attr-defined]
-ApiCad._f_ref = _alias("nome")  # type: ignore[attr-defined]

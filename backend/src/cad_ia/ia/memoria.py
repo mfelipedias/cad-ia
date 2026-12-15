@@ -192,6 +192,9 @@ class Memoria:
     nota: str = ""
 
     marcacoes_novas: int = 0  # marcações do pedido atual
+    perguntas_feitas: int = 0  # perguntas já feitas na tarefa em andamento (0 = este pedido não responde a pergunta)
+    texto_tarefa: str = ""  # o pedido original da tarefa em andamento
+    resposta_vaga: bool = False  # a resposta é só "sim"/"tanto faz": não traz o dado que faltava
 
     def instrucao_para(self, plano: bool = True) -> str:
         """Orientação fixa do servidor (fora do bloco de dados): como usar a sessão neste pedido. No modo plano os
@@ -199,19 +202,29 @@ class Memoria:
         ant = "cad.sel('ANT')" if plano else "selecao='ANT'"
         partes = []
         if self.pendente_ativa:
-            partes.append("O pedido atual é a RESPOSTA à pergunta pendente: complete-o com ela"
-                          + (f", nos itens de {ant} (os de que a pergunta trata)" if self.conjuntos else ""))
-        if self.conjuntos:
+            alvo = ""
+            if self.conjuntos:
+                rotulo = ", ".join(f"{n} = {_rotulo_conj(self, self.sessao, n)}" for n in list(self.conjuntos)[:3])
+                alvo = (f"ALVO DESTA TAREFA: {rotulo} (do pedido «{self.texto_tarefa}»). Aplique a resposta SÓ a ele ({ant}); "
+                        "não busque outros itens no desenho. ")
+            partes.append("O pedido atual é a RESPOSTA à pergunta pendente. " + alvo + f"Você já perguntou {max(1, self.perguntas_feitas)}x nesta tarefa: NÃO pergunte de novo. PROPONHA com a "
+                          "melhor interpretação" + (" (a resposta é vaga: escolha o valor mais sensato)" if self.resposta_vaga else "") + " e diga o que assumiu em print()")
+        if self.conjuntos and not self.pendente_ativa:
             if self.marcacoes_novas:
                 partes.append("\"aqui\"/\"isso\" = as marcações NOVAS (S1...); \"faz o mesmo\" = repetir nelas a ação do último pedido; "
                               f"{ant} só para \"aquelas\", \"a outra\", \"desfaz\"")
             else:
                 partes.append(f"{ant} = alvo de \"aquelas\", \"a outra\", \"o mesmo\", \"desfaz\"")
+        elif self.conjuntos and self.marcacoes_novas:
+            partes.append(f"As marcações NOVAS (S1...) também valem; {ant} é o alvo original")
         return ("; ".join(partes) + ".") if partes else ""
 
     @property
     def instrucao(self) -> str:
         return self.instrucao_para(True)
+
+
+_VAGA = re.compile(r"^\s*(sim|s|ok|isso|pode|claro|certo|beleza|uhum|tanto faz|qualquer( um| uma)?|o que (achar|preferir) melhor)\W*$", re.IGNORECASE)
 
 
 def _palavras(t: str) -> int:
@@ -290,6 +303,10 @@ def abrir(nucleo: Any, projeto: Any, pedido: Any, ind: Any = None) -> Memoria | 
             return mem
         pend = sess.get("pendente")
         mem.pendente_ativa = bool(pend) and not pedido_claramente_novo(pedido.texto, n_marc)
+        if mem.pendente_ativa:
+            mem.perguntas_feitas = int(pend.get("n_perguntas") or 1)
+            mem.texto_tarefa = str(pend.get("texto_tarefa") or pend.get("texto") or "")
+            mem.resposta_vaga = bool(_VAGA.match(pedido.texto or ""))
         existe = doc.tem_qualquer
         conj, nota = sessao.conjuntos_validos(sess.get("anteriores"), pedido.versao_base, existe)
         # uma pergunta pendente com conjuntos próprios vale mesmo se `anteriores` já não existir
@@ -319,6 +336,7 @@ def _pergunta_da_conversa(nucleo: Any, projeto: Any, pedido: Any, doc: Any, mem:
     citados = handles_citados(str(reg[-1].get("texto") or ""), doc)
     sess = vazia_sessao_com_pendente(texto, pergunta, citados)
     mem.sessao, mem.pendente_ativa = sess, True
+    mem.perguntas_feitas, mem.texto_tarefa = 1, texto
     mem.conjuntos = {NOME_ANT: citados} if citados else {}
     mem.texto = _secao(sess, mem, {}, doc, True)
 
@@ -416,6 +434,9 @@ def concluir(
         doc = nucleo.abrir_documento(projeto_id, pedido.versao_base)
         ops = list(proposta.operacoes) if proposta is not None else []
         conj, principal = _nomes_ant(selecoes, mapa_marcacoes, sorted(handles_tocados(ops)) if ops else [])
+        em_andamento = mem is not None and mem.pendente_ativa  # este pedido responde a uma pergunta da IA
+        if em_andamento and not ops and not pedido.marcacoes and mem.conjuntos:
+            conj = {k: list(v) for k, v in mem.conjuntos.items()}  # a continuação mantém o ALVO original (não o que a busca achou)
         rotulos = {nome: rotular_conjunto(doc, hs) for nome, hs in conj.items()}
         unidade = None
         try:
@@ -427,6 +448,9 @@ def concluir(
             pergunta = None
         else:
             pergunta = extrair_pergunta(resposta)
+            if not pergunta and resposta.startswith("Não consegui resolver") and (conj or em_andamento):
+                # falha: o próximo pedido do engenheiro continua a MESMA tarefa, com o mesmo alvo (nada de "a tela inteira")
+                pergunta = _cortar(resposta.split("Sugestão:", 1)[-1].strip(" ."), 150) or "Como quer prosseguir?"
             resumo = ("perguntou: " if pergunta else "respondeu: ") + _cortar(pergunta or resposta, 110)
             citados = handles_citados(resposta, doc) if pergunta else []
             if citados:  # a pergunta fala de itens específicos: eles são o ANT (mais preciso que a marcação inteira)
@@ -436,7 +460,8 @@ def concluir(
             projeto_id, pedido_id=pedido.id, texto=pedido.texto, resumo=resumo,
             proposta_id=proposta.id if proposta is not None else None, versao_base=pedido.versao_base,
             conjuntos=conj, rotulos=rotulos,
-            marcacoes=[m.model_dump(mode="json") for m in (pedido.marcacoes or [])],
+            marcacoes=[m.model_dump(mode="json") for m in (pedido.marcacoes or [])] or (list((mem.sessao.get("pendente") or {}).get("marcacoes") or []) if em_andamento else []),
+            perguntas=(mem.perguntas_feitas + 1) if em_andamento else 1, texto_tarefa=mem.texto_tarefa if em_andamento else None,
             pergunta=pergunta, opcoes=extrair_opcoes(pergunta) if pergunta else [],
             fatos=fatos_modelo, fatos_indice=fatos_do_indice(ind if ind is not None else _indice(doc)),
         )

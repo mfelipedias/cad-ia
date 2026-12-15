@@ -170,6 +170,34 @@ def rotear(
     return Roteamento(modo, plano_id, agente, queda)
 
 
+_ACOES = {
+    "mover": "mover", "afastar": "afastar", "aproximar": "aproximar", "passar": "mover", "alinhar": "alinhar", "deslocar": "deslocar",
+    "apagar": "apagar", "copiar": "copiar", "girar": "girar", "propriedades": "trocar a camada/cor", "atributos": "alterar os atributos",
+    "texto": "trocar o texto", "substituir_texto": "trocar o texto", "inserir": "inserir o símbolo", "inserir_bloco": "inserir o símbolo",
+    "percurso": "desenhar o percurso", "distribuir": "distribuir",
+}
+_CAUSAS = (  # (padrão no motivo interno, causa em uma frase, sugestão concreta)
+    (r"sobrepos|sem espa[cç]o livre|n[aã]o cabem", "o resultado ficaria sobre outros itens do desenho",
+     "marque a caixa e a linha (ou o texto) que servem de referência, ou diga a direção e a distância (ex.: «leste, 2 m»)"),
+    (r"FORA d[ao]|fora da [aá]rea marcada", "o programa mexeria em itens que você não marcou", "marque só o que deve mudar"),
+    (r"extens[aã]o", "o resultado sairia da área do desenho", "diga para onde quer mover (direção e distância)"),
+    (r"perguntou de novo|pergunta", "faltou informação e só cabia uma pergunta", "diga o item, a direção e o valor no mesmo pedido (ex.: «caixa marcada, leste, 2 m»)"),
+    (r"n[aã]o (?:existe|é conjunto)|vazio|nenhum", "não achei o que o pedido cita", "marque na planta o que deve mudar"),
+)
+
+
+def mensagem_falha(motivo: str, programas: list[str]) -> str:
+    """Resposta final quando nada deu certo: o que foi tentado em uma frase, por que não vale e UMA sugestão concreta; sem
+    o erro interno da checagem (handles, coordenadas, nomes de função)."""
+    acao = next((_ACOES[m] for p in programas for m in re.findall(r"cad\.(\w+)\(", p) if m in _ACOES), "fazer a alteração")
+    causa, sugestao = "não consegui conferir que o resultado estava certo", "marque a área e diga o item e o valor (ex.: «caixa marcada, leste, 2 m»)"
+    for padrao, c, sug in _CAUSAS:
+        if re.search(padrao, motivo or "", re.IGNORECASE):
+            causa, sugestao = c, sug
+            break
+    return f"Não consegui resolver com segurança: tentei {acao}, mas {causa}. Não deixei nenhuma proposta. Sugestão: {sugestao}."
+
+
 class _OrcamentoEsgotado(Exception):
     """O agente escalado atingiu o teto de idas/tokens: interrompe o laço (levantada dentro da ferramenta)."""
 
@@ -496,25 +524,23 @@ class Orquestrador:
             log.info("pedido %s (%s): uso %s", pedido.id, rot.provedor_agente, uso)
         if estado["estourou"] or texto_final is None:
             uso["orcamento_esgotado"] = True
-            return self._resposta_orcamento(ctx, uso_provedor, estado["grave"], uso.get("motivo_escalada", ""), max_idas, max_tokens)
+            return self._resposta_orcamento(ctx, uso_provedor, estado["grave"], uso.get("motivo_escalada", ""), max_idas, max_tokens, uso.get("programas"))
+        if mem is not None and mem.pendente_ativa and not ctx.rascunho.operacoes and memoria.extrair_pergunta(texto_final):
+            uso["pergunta_recusada"] = texto_final[:300]  # a tarefa já teve a sua pergunta: nunca uma segunda
+            return mensagem_falha("perguntou de novo", uso.get("programas") or [])
         return texto_final
 
     @staticmethod
-    def _resposta_orcamento(ctx: Contexto, uso_provedor: dict, grave: bool, motivo: str, max_idas: int | None, max_tokens: int | None) -> str:
-        """O agente escalado bateu no teto: resposta honesta. Só fica proposta se o rascunho passou na checagem."""
-        resumo = f"{int(uso_provedor.get('chamadas_modelo') or 0)} idas ao modelo, ~{int(uso_provedor.get('entrada') or 0) // 1000} mil tokens de entrada"
+    def _resposta_orcamento(ctx: Contexto, uso_provedor: dict, grave: bool, motivo: str, max_idas: int | None, max_tokens: int | None,
+                            programas: list[str] | None = None) -> str:
+        """O agente escalado bateu no teto: resposta honesta e curta. Só fica proposta se o rascunho passou na checagem."""
         if ctx.rascunho.operacoes and not grave:
             return (
-                f"Parei no limite de análise ({resumo}), mas o rascunho passou na checagem: confira bem a prévia "
+                "Parei no limite de análise, mas o rascunho passou na checagem: confira bem a prévia "
                 "antes de aceitar; se não for isso, peça de novo com mais detalhe."
             )
         ctx.rascunho.operacoes.clear()
-        causa = f" O plano rápido falhou por: {motivo.strip()[:200]}." if motivo else ""
-        return (
-            f"Não consegui resolver com segurança dentro do limite de análise ({resumo}).{causa} "
-            "Não deixei nenhuma proposta. Tente dar mais detalhe (marque a área, diga o circuito ou o valor) "
-            "ou peça em passos menores."
-        )
+        return mensagem_falha(motivo, programas or [])
 
     # ---------------------------------------------------------------- roteamento por nível
 
@@ -561,6 +587,7 @@ class Orquestrador:
             texto=pedido.texto, fator_m=ambiente.fator_m,
             selecionados={h for p in (preselecoes or []) for h in p.handles} | {h for hs in contexto.selecoes_anteriores.values() for h in hs},
             com_area=any(m.tipo in ATALHO_TIPOS or m.tipo == "seta" for m in pedido.marcacoes),
+            continuacao=bool(mem is not None and mem.pendente_ativa and mem.conjuntos),
         )
 
         def registrar(g: Geracao) -> None:
@@ -576,7 +603,7 @@ class Orquestrador:
         try:
             r = await plano.rodar_plano(
                 provedor, contexto.texto, contexto.imagem_png, ctx, todas, canal.emitir, registrar,
-                intencao=intencao, esforco=esforco,
+                intencao=intencao, esforco=esforco, sem_pergunta=bool(mem is not None and mem.pendente_ativa),
             )
         except ErroProvedor as e:
             if modo == "plano" or isinstance(e, plano.ProgramaAbandonado):

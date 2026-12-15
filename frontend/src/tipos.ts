@@ -355,3 +355,59 @@ export interface ConferenciaLegenda {
   usados_fora_da_legenda: { bloco?: string; camada?: string; tipo: string; quantidade: number }[];
   mensagens: string[];
 }
+
+// ---------------------------------------------------------------- Mapa do projeto (rotas aditivas, docs/mapa-projeto.md)
+
+export type OrigemMapa = "ia" | "deterministica" | "usuario";
+export type EstadoLeitura = "pendente" | "gerando" | "pronto" | "so_deterministico" | "falhou" | "cancelado";
+
+export interface ZonaMapa {
+  id: string;
+  nome: string;
+  tipo: string;
+  caixa: number[] | null;
+  poligono?: number[][] | null;
+  descricao: string;
+  origem: OrigemMapa;
+  confirmada: boolean;
+  confianca: number;
+  aproximada: boolean;
+  verificar: boolean;
+  nome_original?: string | null;
+}
+
+export interface CriterioMapa { camadas: string[]; cor: number | null; tipo_linha: string | null; tipos: string[]; caixa: number[] | null }
+
+export interface ReferenciaMapa {
+  id: string;
+  nome: string;
+  criterio: CriterioMapa;
+  descricao: string;
+  origem: OrigemMapa;
+  confirmada: boolean;
+  verificar: boolean;
+  n: number;
+  caixa: number[] | null;
+  comprimento_m: number | null;
+}
+
+export interface ConvencaoMapa { id: string; texto: string; origem: OrigemMapa; confirmada: boolean }
+
+export interface MapaProjeto {
+  versao_origem: number | null;
+  versao_validada: number | null;
+  estado: EstadoLeitura;
+  motivo: string;
+  progresso: { feito: number; total: number };
+  gerado_em: string | null;
+  atualizado_em: string | null;
+  unidade: string | null;
+  fator_m: number | null;
+  zonas: ZonaMapa[];
+  referencias: ReferenciaMapa[];
+  convencoes: ConvencaoMapa[];
+  uso: { provedor: string; idas: number; tokens_entrada: number; tokens_saida: number; segundos: number; imagens: number; ladrilhos_ignorados: number };
+  avisos: string[];
+}
+
+export interface EstadoMapa { mapa: MapaProjeto; em_execucao: boolean; versao_atual: number; defasado: boolean }

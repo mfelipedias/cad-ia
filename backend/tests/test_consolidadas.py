@@ -62,7 +62,7 @@ def test_definicoes_cabem_em_6_mil_caracteres_e_a_lista_antiga_era_bem_maior():
     d = cons["editar"].descricao.splitlines()
     assert any(l.startswith("alterar_atributos(atributos*)") for l in d)
     assert any(l.startswith("mover(") and "dx" in l for l in d)
-    assert len([l for l in cons["geometria"].descricao.splitlines() if "(" in l]) == 6 + 1  # 6 operações + a introdução
+    assert len([l for l in cons["geometria"].descricao.splitlines() if "(" in l]) == 7 + 1  # 7 operações (com afastar) + a introdução
 
 
 def test_chamar_equivale_a_ferramenta_antiga(ctx):

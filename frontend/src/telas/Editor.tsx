@@ -6,6 +6,7 @@ import { type CamadaVisivel, GavetaCamadas, GavetaVersoes, mesclarCamadas } from
 import { BarraComando, PaletaCad } from "../componentes/FerramentasCad";
 import { Icone } from "../componentes/Icones";
 import { type AcaoMenu, type EstadoContagem, MenuAcoes, resumoSelecao } from "../componentes/MenuAcoes";
+import { GavetaMapa } from "../componentes/Mapa";
 import { GavetaModelos } from "../componentes/Modelos";
 import { GavetaOrganizar, Demora } from "../componentes/Organizar";
 import { Contagem, type Msg, Painel } from "../componentes/Painel";
@@ -14,7 +15,7 @@ import { caixaMarcacoes, ehArea } from "../planta/desenho";
 import { type Ferramenta, Planta } from "../planta/Planta";
 import { AbasEditor, TelaPranchas } from "./Pranchas";
 import { SessaoComando } from "./SessaoComando";
-import type { AcaoDireta, Camada, PedidoSelecao, DefinicaoBloco, Entidade, FerramentaInfo, ResultadoFerramenta, Marcacao, ModoSelecao, Projeto, Proposta, Provedor, RegistroConversa, UsoPedido, Versao } from "../tipos";
+import type { AcaoDireta, Camada, PedidoSelecao, DefinicaoBloco, Entidade, FerramentaInfo, ResultadoFerramenta, Marcacao, ModoSelecao, Projeto, Proposta, Provedor, RegistroConversa, UsoPedido, Versao, ZonaMapa } from "../tipos";
 import { avisar, fecharAviso, msgErro, plural, useMidia, usePersistente } from "../util";
 
 const FERRAMENTAS: { id: Ferramenta; nome: string; tecla: string; Ic: () => any }[] = [
@@ -97,7 +98,10 @@ export function Editor({ projetoId, aba = "planta", tema, alternarTema }: { proj
   // ref junto do estado: o envio e a retomada consultam na hora (sem esperar o render)
   const pedidoAtivoRef = useRef<string | null>(null);
   const setPedidoAtivo = (v: string | null) => { pedidoAtivoRef.current = v; setPedidoAtivoEstado(v); };
-  const [gaveta, setGaveta] = useState<null | "versoes" | "camadas" | "organizar" | "modelos">(null);
+  const [gaveta, setGaveta] = useState<null | "versoes" | "camadas" | "organizar" | "modelos" | "mapa">(null);
+  /** Mapa do projeto: zonas desenhadas por cima da planta (contornos e nomes) e a que está em destaque */
+  const [zonasNaPlanta, setZonasNaPlanta] = useState<ZonaMapa[] | null>(null);
+  const [zonaDestaque, setZonaDestaque] = useState<ZonaMapa | null>(null);
   const [versoes, setVersoes] = useState<Versao[] | null>(null);
   const [camadasApi, setCamadasApi] = useState<Camada[]>([]);
   const [camadas, setCamadas] = useState<CamadaVisivel[]>([]);
@@ -920,6 +924,21 @@ export function Editor({ projetoId, aba = "planta", tema, alternarTema }: { proj
     avisar(`${plural(r.total, "ocorrência destacada", "ocorrências destacadas")}.`);
   };
 
+  useEffect(() => {
+    const base = zonasNaPlanta ?? (zonaDestaque ? [zonaDestaque] : []);
+    const vis = base.filter((z) => z.caixa).map((z) => ({ id: z.id, nome: z.nome, caixa: z.caixa!, destaque: z.id === zonaDestaque?.id }));
+    planta.current?.setZonas(vis.length ? vis : null);
+  }, [zonasNaPlanta, zonaDestaque]);
+
+  /** Mapa: aproxima a zona e deixa o contorno em destaque (a gaveta fecha). */
+  const mostrarZona = (z: ZonaMapa) => {
+    if (!z.caixa) return;
+    setGaveta(null);
+    setZonaDestaque(z);
+    planta.current?.zoomCaixa({ x0: z.caixa[0], y0: z.caixa[1], x1: z.caixa[2], y1: z.caixa[3] }, 0.4);
+    avisar(`${z.nome}: contorno destacado. Em Mapa, "Ocultar contornos" limpa.`);
+  };
+
   /** Modelos: o usuário toca na planta e a legenda chega como proposta (prévia, aceitar, rejeitar). */
   const escolherPontoDaLegenda = () => {
     const pl = planta.current;
@@ -1019,6 +1038,7 @@ export function Editor({ projetoId, aba = "planta", tema, alternarTema }: { proj
             <AbasEditor projetoId={projetoId} aba="planta" />
             <button class="botao-topo" onClick={() => setGaveta("organizar")} title="Organizar camadas, blocos, estilos; contar"><Icone.organizar /><span>Organizar</span></button>
             <button class="botao-topo" onClick={() => setGaveta("modelos")} title="Modelos do projeto: símbolos, percursos e legenda"><Icone.bloco /><span>Modelos</span></button>
+            <button class="botao-topo" onClick={() => setGaveta("mapa")} title="Mapa do projeto: o que é cada área (galpão, vagas, calçada…) e as convenções"><Icone.mapa /><span>Mapa</span></button>
             {largo ? (
               <>
                 <button class="botao-topo" onClick={() => setGaveta("camadas")} title="Mostrar/ocultar camadas"><Icone.camadas /><span>Camadas</span></button>
@@ -1208,6 +1228,11 @@ export function Editor({ projetoId, aba = "planta", tema, alternarTema }: { proj
           selecao={marcMenu && contagem.estado === "ok" && contagem.r.total ? contagem.r.handles : null} marcacaoSelecao={marcMenu && comModo(marcMenu)} camadasOcultas={camadasOcultas}
           semPrevia={semPrevia} proposta={ativa} ocupado={ocupado} executar={executarOrganizar} aceitar={aceitar} rejeitar={rejeitar}
           fechar={() => setGaveta(null)} />
+      )}
+      {gaveta === "mapa" && (
+        <GavetaMapa projetoId={projetoId} ocupado={ocupado} mostrar={mostrarZona} zonasNaPlanta={zonasNaPlanta !== null ? "todas" : zonaDestaque ? "uma" : "nenhuma"}
+          caixaMarcacao={(() => { const m = [...marcacoes].reverse().find((x) => ehArea(x)); const c = m ? caixaMarcacoes([m]) : null; return c ? [c.x0, c.y0, c.x1, c.y1] : null; })()}
+          alternarZonas={(z) => { setZonasNaPlanta(z); if (!z) setZonaDestaque(null); }} fechar={() => setGaveta(null)} />
       )}
       {gaveta === "modelos" && (
         <GavetaModelos projetoId={projetoId} versao={rev} ocupado={ocupado} mostrar={mostrarModelo} gerarLegenda={escolherPontoDaLegenda}

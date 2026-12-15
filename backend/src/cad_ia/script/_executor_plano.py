@@ -108,6 +108,7 @@ def _api(entrada, saida, estado, json, math):
             self.bloco = d.get("bloco") or ""  # texto vazio (não None): `"X" in item.bloco` não quebra em item sem bloco
             self.atributos = d.get("atributos") or {}
             self.texto = d.get("texto") or ""  # idem: item sem texto (bloco) tem "" e não None
+            self.cor = d.get("cor")  # ACI efetiva (ByLayer = a da camada); None = sem cor
             self.ponto = tuple(d["ponto"]) if d.get("ponto") else None
             self.caixa = tuple(d["caixa"]) if d.get("caixa") else None
 
@@ -129,6 +130,7 @@ def _api(entrada, saida, estado, json, math):
             self.nome = d["nome"]
             self.total = int(d.get("total", 0))
             self._txt = d.get("txt") or f"{self.nome}: {self.total} entidade(s)"
+            self.caixa = d.get("caixa")  # [x0, y0, x1, y1] (zonas/referências do mapa)
 
         def __len__(self) -> int:
             return self.total
@@ -189,6 +191,9 @@ def _api(entrada, saida, estado, json, math):
 
         def circuito(self, numero) -> "Conjunto":
             return self._combinar(circuito=str(numero))
+
+        def cor(self, *cores) -> "Conjunto":
+            return self._combinar(cor=list(cores))
 
         def sem_tipo(self, *tipos: str) -> "Conjunto":
             return self._combinar(excluir_tipos=list(tipos))

@@ -113,6 +113,7 @@ MODULOS_DE_FERRAMENTAS = [
     "cad_ia.ferramentas_cad.gerais",
     "cad_ia.ferramentas_cad.organizacao",
     "cad_ia.ferramentas_cad.geometria_alto_nivel",
+    "cad_ia.ferramentas_cad.afastamento",
     "cad_ia.ferramentas_cad.indice_ferramentas",
     "cad_ia.ferramentas_cad.posicionamento",
     "cad_ia.ferramentas_cad.memoria_ferramentas",
